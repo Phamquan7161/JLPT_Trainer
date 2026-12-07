@@ -2,12 +2,839 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycby1zSrn-jjvMWa4-ZDj2BRenhKx_cX7IHtW5g_RpDIRrin0o2vYMHs3bLQ3q00IAd0SFA/exec">
-<link rel="canonical" href="https://script.google.com/macros/s/AKfycby1zSrn-jjvMWa4-ZDj2BRenhKx_cX7IHtW5g_RpDIRrin0o2vYMHs3bLQ3q00IAd0SFA/exec">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JLPT Trainer</title>
+<style>
+:root{
+  --c-primary:#1a73e8;--c-primary-hover:#1557b0;--c-on-primary:#ffffff;
+  --c-success:#137333;--c-success-bg:#e6f4ea;--c-error:#c5221f;--c-error-bg:#fce8e6;
+  --c-bg:#f8f9fa;--c-surface:#ffffff;--c-control:#f1f3f5;--c-control-hover:#e8eaed;
+  --c-text:#202124;--c-muted:#5f6368;--c-disabled:#80868b;--c-border:#dadce0;--c-selected-bg:#e8f0fe;
+  --focus-ring:0 0 0 3px rgba(26,115,232,.35);--shadow:0 2px 8px rgba(0,0,0,.1);
+  --font-ui:'Segoe UI',Roboto,Arial,sans-serif;
+  --font-jp:"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;
+  --fs-xs:12px;--fs-sm:13px;--fs-md:15px;--fs-base:16px;--fs-lg:18px;--fs-xl:22px;--fs-2xl:26px;--fs-3xl:34px;--fs-4xl:44px;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;
+  --r-sm:6px;--r-md:8px;--r-lg:10px;
+  --w-page:760px;--h-progress:8px;--w-key:24px;
+  accent-color:var(--c-primary);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--font-ui);font-size:var(--fs-base);margin:0;padding:var(--sp-4);background:var(--c-bg);color:var(--c-text)}
+.jp{font-family:var(--font-jp)}
+.wrap{max-width:var(--w-page);margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:baseline;justify-content:space-between;margin-bottom:var(--sp-3)}
+h1{font-size:var(--fs-xl);margin:0}
+h2{font-size:var(--fs-lg);margin:0 0 var(--sp-3)}
+.stats{margin:0;font-size:var(--fs-sm);color:var(--c-muted)}
+.stats b{color:var(--c-text)}
+.card{background:var(--c-surface);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:var(--sp-5);margin-bottom:var(--sp-4)}
+.hidden{display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.file-list{list-style:none;padding:0;margin:var(--sp-2) 0 0;font-size:var(--fs-sm)}
+.file-list li{display:flex;gap:var(--sp-2);align-items:center;padding:var(--sp-1) 0}
+code{font-size:var(--fs-xs);background:var(--c-control);border-radius:var(--r-sm);padding:0 var(--sp-1)}
+fieldset{border:none;margin:0 0 var(--sp-3);padding:0}
+legend{font-size:var(--fs-sm);color:var(--c-muted);padding:0;margin-bottom:var(--sp-2)}
+.choice-row{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.choice{display:inline-flex;align-items:center;gap:var(--sp-2);border:1px solid var(--c-border);border-radius:var(--r-md);
+  padding:var(--sp-2) var(--sp-3);cursor:pointer;font-size:var(--fs-md);background:var(--c-surface)}
+.choice:has(input:checked){border-color:var(--c-primary);background:var(--c-selected-bg)}
+.choice:has(input:disabled){color:var(--c-disabled);cursor:not-allowed;background:var(--c-control)}
+.choice:has(input:focus-visible){box-shadow:var(--focus-ring)}
+.choice .count{color:var(--c-muted);font-size:var(--fs-sm)}
+.btn{display:inline-block;border:1px solid transparent;border-radius:var(--r-md);padding:var(--sp-3) var(--sp-5);font-size:var(--fs-base);cursor:pointer;font-family:inherit}
+.btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.btn-primary{background:var(--c-primary);color:var(--c-on-primary)}
+.btn-primary:hover{background:var(--c-primary-hover)}
+.btn-secondary{background:var(--c-control);color:var(--c-text);border-color:var(--c-border)}
+.btn-secondary:hover{background:var(--c-control-hover)}
+.btn-small{padding:var(--sp-1) var(--sp-3);font-size:var(--fs-sm)}
+.btn:disabled{background:var(--c-control-hover);color:var(--c-disabled);cursor:not-allowed;border-color:transparent}
+.btn-start{width:100%;font-size:var(--fs-lg);padding:var(--sp-4)}
+.hint{font-size:var(--fs-sm);color:var(--c-muted);margin:var(--sp-2) 0 0}
+.para{text-align:justify;text-justify:inter-word}
+.field-error{font-size:var(--fs-sm);color:var(--c-error);margin:var(--sp-1) 0 0}
+.field-error:empty{display:none}
+details{border-top:1px solid var(--c-border);margin-top:var(--sp-4);padding-top:var(--sp-3)}
+summary{cursor:pointer;color:var(--c-muted);font-size:var(--fs-md)}
+summary:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--r-sm)}
+details[open] summary{margin-bottom:var(--sp-3)}
+select{font-size:var(--fs-md);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit}
+.data-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;margin-top:var(--sp-3)}
+a{color:var(--c-primary)}
+.quiz-top{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-3)}
+progress{flex:1;height:var(--h-progress)}
+.counter{font-size:var(--fs-sm);color:var(--c-muted);white-space:nowrap}
+.counter b{color:var(--c-text)}
+.qmeta{font-size:var(--fs-sm);color:var(--c-muted);margin-bottom:var(--sp-2)}
+.prompt{font-size:var(--fs-2xl);line-height:1.4;margin:0 0 var(--sp-1);word-break:break-word}
+.prompt.jp{font-size:var(--fs-4xl)}
+.prompt:focus{outline:none}
+.reading{font-size:var(--fs-xl);color:var(--c-muted);min-height:32px;margin-bottom:var(--sp-2)}
+.opts{list-style:none;margin:var(--sp-3) 0 0;padding:0;display:grid;gap:var(--sp-2)}
+.opt{width:100%;text-align:left;background:var(--c-surface);border:2px solid var(--c-border);border-radius:var(--r-md);color:var(--c-text);
+  padding:var(--sp-3);font-size:var(--fs-lg);cursor:pointer;display:flex;gap:var(--sp-3);align-items:flex-start;font-family:inherit}
+.opt:hover:not(:disabled){background:var(--c-control)}
+.opt:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.opt .key{flex:0 0 var(--w-key);height:var(--w-key);border-radius:var(--r-sm);background:var(--c-control);color:var(--c-muted);
+  font-family:var(--font-ui);font-size:var(--fs-sm);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt.jp{font-size:var(--fs-xl)}
+.opt.ok{border-color:var(--c-success);background:var(--c-success-bg)}
+.opt.ng{border-color:var(--c-error);background:var(--c-error-bg)}
+.opt:disabled{cursor:default}
+.feedback{margin-top:var(--sp-4);border-top:1px solid var(--c-border);padding-top:var(--sp-3)}
+.verdict{font-weight:700;margin:0 0 var(--sp-2)}
+.verdict.ok{color:var(--c-success)}.verdict.ng{color:var(--c-error)}
+.entry{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2) var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--c-control);margin-bottom:var(--sp-2)}
+.entry .k{font-size:var(--fs-2xl)}
+.entry .r{color:var(--c-muted);font-size:var(--fs-lg)}
+.entry .lv{color:var(--c-muted);font-size:var(--fs-sm)}
+.label{font-size:var(--fs-sm);color:var(--c-muted);margin:var(--sp-2) 0 var(--sp-1)}
+.related{font-size:var(--fs-md);color:var(--c-muted);margin:var(--sp-2) 0 0}
+.related .jp{color:var(--c-text)}
+.actions{display:flex;gap:var(--sp-2);margin-top:var(--sp-4);flex-wrap:wrap}
+.keys{font-size:var(--fs-xs);color:var(--c-muted);margin-top:var(--sp-3)}
+kbd{background:var(--c-control);border:1px solid var(--c-border);border-radius:var(--r-sm);padding:0 var(--sp-1);font-size:var(--fs-xs)}
+.score{font-size:var(--fs-3xl);font-weight:700;margin:0 0 var(--sp-2)}
+table{width:100%;border-collapse:collapse;margin-top:var(--sp-3);font-size:var(--fs-md)}
+th,td{text-align:left;padding:var(--sp-2);border-bottom:1px solid var(--c-border);vertical-align:top}
+th{font-size:var(--fs-sm);color:var(--c-muted);font-weight:400}
+@media (max-width:520px){
+  body{padding:var(--sp-2)}
+  .card{padding:var(--sp-4)}
+  .prompt.jp{font-size:var(--fs-3xl)}
+}
+</style>
 </head>
 <body>
-<p>JLPT Trainer đã chuyển sang Google Apps Script. <a href="https://script.google.com/macros/s/AKfycby1zSrn-jjvMWa4-ZDj2BRenhKx_cX7IHtW5g_RpDIRrin0o2vYMHs3bLQ3q00IAd0SFA/exec">Mở JLPT Trainer</a></p>
+<div class="wrap">
+<header>
+  <h1>JLPT Trainer</h1>
+  <p class="stats" id="stats"></p>
+</header>
+
+<section id="scr-loading" class="card" aria-live="polite">
+  <p>Đang tải từ vựng…</p>
+</section>
+
+<section id="scr-error" class="card hidden">
+  <h2>Không tải được dữ liệu</h2>
+  <p class="field-error" id="load-error" role="alert"></p>
+  <div class="actions"><button class="btn btn-primary" id="btn-retry-load">Thử lại</button></div>
+</section>
+
+<section id="scr-home" class="card hidden">
+  <fieldset>
+    <legend>Cấp độ</legend>
+    <div class="choice-row" id="levels"></div>
+    <p class="field-error" id="levels-error"></p>
+  </fieldset>
+  <fieldset>
+    <legend>Số câu mỗi lượt</legend>
+    <div class="choice-row">
+      <label class="choice"><input type="radio" name="size" value="10"> 10</label>
+      <label class="choice"><input type="radio" name="size" value="20"> 20</label>
+      <label class="choice"><input type="radio" name="size" value="50"> 50</label>
+      <label class="choice"><input type="radio" name="size" value="100"> 100</label>
+    </div>
+  </fieldset>
+  <button class="btn btn-primary btn-start" id="btn-start"></button>
+  <p class="hint" id="start-detail"></p>
+  <p class="field-error" id="start-error" role="alert"></p>
+
+  <details id="options">
+    <summary>Tùy chọn</summary>
+    <fieldset>
+      <legend>Chiều hỏi</legend>
+      <div class="choice-row">
+        <label class="choice"><input type="checkbox" name="dir" value="JP2VN"> Nhật → Việt</label>
+        <label class="choice"><input type="checkbox" name="dir" value="VN2JP"> Việt → Nhật</label>
+      </div>
+      <p class="field-error" id="dirs-error"></p>
+    </fieldset>
+    <fieldset id="groups-field">
+      <legend>Bộ từ trong cấp độ đã chọn</legend>
+      <div class="choice-row" id="groups"></div>
+      <p class="field-error" id="groups-error"></p>
+    </fieldset>
+  </details>
+
+  <details id="data">
+    <summary>Dữ liệu và tiến độ</summary>
+    <p class="hint" id="data-note"></p>
+    <ul class="file-list" id="upload-list"></ul>
+    <div class="data-actions">
+      <label class="btn btn-secondary btn-small" for="file-input">Thêm file Excel</label>
+      <input type="file" id="file-input" accept=".xlsx" multiple class="visually-hidden">
+    </div>
+    <p class="field-error" id="upload-error" role="alert"></p>
+    <p class="hint para">File cần sheet <b>Vocab</b> với các cột <code>id, kanji, reading, vi, level</code> (thêm <code>en, group, pos, family_id</code> nếu có). Sheet <b>Quiz</b> là tùy chọn; từ nào chưa có câu hỏi sẽ được tạo câu hỏi tự động. File thêm ở đây chỉ lưu trên trình duyệt này.</p>
+    <p class="hint save-status" aria-live="polite"></p>
+    <div class="data-actions">
+      <button class="btn btn-secondary btn-small" id="btn-backup">Sao lưu tiến độ</button>
+      <label class="btn btn-secondary btn-small" for="restore-input">Khôi phục tiến độ</label>
+      <input type="file" id="restore-input" accept=".json" class="visually-hidden">
+    </div>
+    <p class="hint" id="restore-note" aria-live="polite"></p>
+  </details>
+</section>
+
+<section id="scr-quiz" class="card hidden">
+  <div class="quiz-top">
+    <button class="btn btn-secondary btn-small" id="btn-exit" aria-label="Kết thúc lượt học" title="Kết thúc lượt học (Esc)">✕</button>
+    <progress id="qbar" aria-label="Tiến độ lượt học"></progress>
+    <span class="counter"><b id="qpos">0</b>/<span id="qtotal">0</span> · Đúng <b id="qscore">0</b></span>
+  </div>
+  <div class="qmeta" id="qmeta"></div>
+  <div class="prompt" id="qprompt" tabindex="-1"></div>
+  <div class="reading" id="qreading"></div>
+  <ul class="opts" id="qopts"></ul>
+  <div class="feedback hidden" id="qfb" role="status">
+    <p class="verdict" id="qverdict"></p>
+    <div id="qanswer"></div>
+    <div id="qpicked"></div>
+    <p class="related" id="qtrap"></p>
+    <p class="related" id="qfam"></p>
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary hidden" id="btn-next">Câu tiếp theo</button>
+  </div>
+  <p class="keys" id="qkeys"><kbd>1</kbd>–<kbd>4</kbd> chọn · <kbd>R</kbd> cách đọc · <kbd>Enter</kbd> câu tiếp · <kbd>Esc</kbd> kết thúc</p>
+</section>
+
+<section id="scr-result" class="card hidden">
+  <h2>Kết quả</h2>
+  <p class="score" id="rscore"></p>
+  <p class="hint" id="rdetail"></p>
+  <table id="rtable" class="hidden">
+    <thead><tr><th>Từ</th><th>Cách đọc</th><th>Nghĩa</th><th>Bạn đã chọn</th></tr></thead>
+    <tbody id="rwrong"></tbody>
+  </table>
+  <p class="hint save-status" aria-live="polite"></p>
+  <div class="actions">
+    <button class="btn btn-primary hidden" id="btn-retry">Ôn lại câu sai</button>
+    <button class="btn btn-secondary" id="btn-home">Về trang chính</button>
+  </div>
+</section>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="data.js"></script>
+<script>
+(() => {
+'use strict';
+
+const STORE = { settings: 'jlpt.settings.v1', progress: 'jlpt.progress.v2', legacyProgress: 'n2trainer.progress.v1' };
+const UPLOAD_DB = { name: 'jlpt-trainer', store: 'uploads' };
+const STANDARD_LEVELS = ['N1', 'N2', 'N3', 'N4', 'N5'];
+const BOX_WAIT_DAYS = [0, 0, 1, 3, 7, 16];
+const MASTERED_BOX = 4;
+const DAY_MS = 86400000;
+const DIRS = ['JP2VN', 'VN2JP'];
+const DISTRACTOR_ONLY_GROUP = JlptData.DISTRACTOR_ONLY_GROUP;
+const TRAP_LABEL = {
+  homophone: 'đồng âm, khác chữ Hán', 'tr-intr': 'cặp tự động từ / tha động từ', kanji1: 'chung chữ Hán đầu',
+  kanji2: 'chung chữ Hán cuối', kanji: 'chung chữ Hán', sound: 'âm đọc gần giống', semantic: 'cùng trường nghĩa',
+  family: 'cùng nhóm dễ nhầm',
+};
+
+const TRANSITIONS = {
+  loading: ['home', 'error'],
+  error: ['loading'],
+  home: ['question', 'loading'],
+  question: ['feedback', 'result', 'home'],
+  feedback: ['question', 'result', 'home'],
+  result: ['question', 'home'],
+};
+const SCREEN_OF = {
+  loading: 'scr-loading', error: 'scr-error', home: 'scr-home',
+  question: 'scr-quiz', feedback: 'scr-quiz', result: 'scr-result',
+};
+
+const app = {
+  state: 'loading',
+  words: new Map(),
+  curated: new Map(),
+  families: new Map(),
+  byReading: new Map(),
+  byKanji: new Map(),
+  byLevelPos: new Map(),
+  byLevel: new Map(),
+  studyByLevel: new Map(),
+  allIds: [],
+  progress: {},
+  sources: [],
+  uploads: [],
+  storageOk: true,
+  settings: null,
+  session: null,
+};
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const num = (n) => Number(n).toLocaleString('vi-VN');
+const timeText = (d) => d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+function storageGet(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
+function storageSet(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); app.storageOk = true; } catch (e) { app.storageOk = false; }
+}
+
+function go(next) {
+  if (TRANSITIONS[app.state].indexOf(next) < 0) throw new Error('Chuyển trạng thái không hợp lệ: ' + app.state + ' → ' + next);
+  app.state = next;
+  const screen = SCREEN_OF[next];
+  ['scr-loading', 'scr-error', 'scr-home', 'scr-quiz', 'scr-result'].forEach((id) => $('#' + id).classList.toggle('hidden', id !== screen));
+  if (next === 'home') renderHome();
+}
+
+function meaningOf(v) { return v.m || v.e || ''; }
+function wordText(v) { return v.k || v.r; }
+function optionText(v, dir) { return dir === 'JP2VN' ? meaningOf(v) : wordText(v); }
+function isKanji(ch) { return /[㐀-鿿]/.test(ch); }
+function addTo(map, key, id) { if (!key) return; if (!map.has(key)) map.set(key, []); map.get(key).push(id); }
+
+function loadData(merged) {
+  app.words = new Map(); app.curated = new Map(); app.families = new Map();
+  app.byReading = new Map(); app.byKanji = new Map(); app.byLevelPos = new Map(); app.byLevel = new Map(); app.studyByLevel = new Map();
+  merged.words.forEach((v) => {
+    if (!wordText(v) || !meaningOf(v)) return;
+    app.words.set(v.i, v);
+    addTo(app.families, v.f, v.i);
+    addTo(app.byReading, v.r, v.i);
+    addTo(app.byLevel, v.l, v.i);
+    if (v.g !== DISTRACTOR_ONLY_GROUP) addTo(app.studyByLevel, v.l, v.i);
+    addTo(app.byLevelPos, v.l + '|' + v.p, v.i);
+    new Set(Array.from(v.k || '').filter(isKanji)).forEach((ch) => addTo(app.byKanji, ch, v.i));
+  });
+  app.allIds = Array.from(app.words.keys());
+  merged.quiz.forEach((q) => {
+    if (DIRS.indexOf(q.d) < 0 || !app.words.has(q.w)) return;
+    addTo(app.curated, q.w, q);
+  });
+  app.progress = storageGet(STORE.progress);
+  if (!app.progress) {
+    app.progress = JlptData.migrateLegacyProgress(storageGet(STORE.legacyProgress), merged.legacy);
+    storageSet(STORE.progress, app.progress);
+  }
+  app.settings = normalizeSettings(storageGet(STORE.settings));
+}
+
+function levelList() {
+  const present = Array.from(app.studyByLevel.keys());
+  return STANDARD_LEVELS.concat(present.filter((l) => STANDARD_LEVELS.indexOf(l) < 0).sort());
+}
+function groupCounts(levels) {
+  const counts = new Map();
+  levels.forEach((l) => (app.studyByLevel.get(l) || []).forEach((id) => {
+    const g = app.words.get(id).g;
+    counts.set(g, (counts.get(g) || 0) + 1);
+  }));
+  return Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+}
+
+function renderGroups() {
+  const s = app.settings;
+  const groups = groupCounts(s.levels);
+  $('#groups-field').classList.toggle('hidden', groups.length < 2);
+  $('#groups').innerHTML = groups.map(([g, n]) =>
+    '<label class="choice"><input type="checkbox" name="group" value="' + esc(g) + '"' +
+    (s.excludedGroups.indexOf(g) < 0 ? ' checked' : '') + '> ' + esc(g) + ' <span class="count">' + num(n) + ' từ</span></label>').join('');
+}
+
+function normalizeSettings(saved) {
+  const present = levelList().filter((l) => app.studyByLevel.has(l));
+  const defaultLevels = present.filter((l) => l === 'N1' || l === 'N2');
+  const s = Object.assign({
+    levels: defaultLevels.length ? defaultLevels : present,
+    excludedGroups: [],
+    dirs: DIRS.slice(),
+    size: 20,
+  }, saved || {});
+  s.levels = s.levels.filter((l) => app.studyByLevel.has(l));
+  s.dirs = s.dirs.filter((d) => DIRS.indexOf(d) >= 0);
+  if ([10, 20, 50, 100].indexOf(+s.size) < 0) s.size = 20;
+  s.size = +s.size;
+  return s;
+}
+function saveSettings() { storageSet(STORE.settings, app.settings); }
+
+function isDue(p) { return p && p.s > 0 && (Date.now() - p.t) >= BOX_WAIT_DAYS[p.b] * DAY_MS; }
+
+function eligibleIds() {
+  const s = app.settings;
+  const ids = [];
+  s.levels.forEach((l) => (app.studyByLevel.get(l) || []).forEach((id) => {
+    if (s.excludedGroups.indexOf(app.words.get(id).g) < 0) ids.push(id);
+  }));
+  return ids;
+}
+
+function planCounts(ids) {
+  let due = 0, fresh = 0, seen = 0, mastered = 0;
+  ids.forEach((id) => {
+    const p = app.progress[id];
+    if (!p || !p.s) { fresh++; return; }
+    seen++;
+    if (p.b >= MASTERED_BOX) mastered++;
+    if (isDue(p)) due++;
+  });
+  return { total: ids.length, due, fresh, seen, mastered };
+}
+
+function chooseWords(ids, size) {
+  const weakestOldestFirst = (a, b) => { const pa = app.progress[a], pb = app.progress[b]; return (pa.b - pb.b) || (pa.t - pb.t); };
+  const seen = (id) => app.progress[id] && app.progress[id].s;
+  const due = ids.filter((id) => isDue(app.progress[id])).sort(weakestOldestFirst);
+  const fresh = shuffle(ids.filter((id) => !seen(id)));
+  const early = ids.filter((id) => seen(id) && !isDue(app.progress[id])).sort(weakestOldestFirst);
+  return { due, fresh, early, words: due.concat(fresh, early).slice(0, size) };
+}
+
+function sampleFrom(list, count, accept) {
+  if (!list || !list.length) return;
+  for (let tries = 0, got = 0; tries < count * 6 && got < count; tries++) {
+    if (accept(pick(list))) got++;
+  }
+}
+
+function buildDistractors(w, dir) {
+  const used = new Set([w.i]);
+  const texts = new Set([optionText(w, dir)]);
+  const picks = [];
+  let trap = 0, signal = '';
+  const tryAdd = (id, sig) => {
+    if (picks.length >= 3 || used.has(id)) return false;
+    const v = app.words.get(id);
+    if (!v) return false;
+    const t = optionText(v, dir);
+    if (!t || texts.has(t) || meaningOf(v) === meaningOf(w)) return false;
+    if (dir === 'JP2VN' && w.m && !v.m) return false;
+    used.add(id); texts.add(t); picks.push(id);
+    if (!trap) { trap = id; signal = sig; }
+    return true;
+  };
+  const near = [];
+  (app.families.get(w.f) || []).forEach((id) => near.push([id, 'family']));
+  (app.byReading.get(w.r) || []).forEach((id) => near.push([id, 'homophone']));
+  new Set(Array.from(w.k || '').filter(isKanji)).forEach((ch) => {
+    shuffle((app.byKanji.get(ch) || []).slice()).slice(0, 12).forEach((id) => near.push([id, 'kanji']));
+  });
+  const order = { family: 0, homophone: 1, kanji: 2 };
+  shuffle(near).sort((a, b) => order[a[1]] - order[b[1]]);
+  for (let i = 0; i < near.length && picks.length < 2; i++) tryAdd(near[i][0], near[i][1]);
+  sampleFrom(app.byLevelPos.get(w.l + '|' + w.p), 3 - picks.length, (id) => tryAdd(id, ''));
+  sampleFrom(app.byLevel.get(w.l), 3 - picks.length, (id) => tryAdd(id, ''));
+  sampleFrom(app.allIds, 3 - picks.length, (id) => tryAdd(id, ''));
+  return { ids: picks, trap, signal };
+}
+
+function makeQuestion(wordId) {
+  const w = app.words.get(wordId);
+  const dirs = app.settings.dirs;
+  const curated = (app.curated.get(wordId) || []).filter((q) => dirs.indexOf(q.d) >= 0 && q.o.every((id) => app.words.has(id)));
+  let dir, ids, trap, signal, quizText = [];
+  if (curated.length) {
+    const c = pick(curated);
+    dir = c.d; ids = c.o; trap = c.x; signal = c.g; quizText = c.t;
+  } else {
+    dir = pick(dirs);
+    const built = buildDistractors(w, dir);
+    ids = built.ids; trap = built.trap; signal = built.signal;
+  }
+  const distractorText = (id, k) => {
+    const v = app.words.get(id);
+    return dir === 'JP2VN' && !v.m && quizText[k] ? quizText[k] : optionText(v, dir);
+  };
+  const options = shuffle([{ id: w.i, ok: true, text: optionText(w, dir) }]
+    .concat(ids.map((id, k) => ({ id, ok: false, text: distractorText(id, k) }))));
+  return { w: wordId, dir, prompt: dir === 'JP2VN' ? wordText(w) : meaningOf(w), options, trap, signal };
+}
+
+function startSession(wordIds) {
+  app.session = { items: wordIds.map(makeQuestion), i: 0, answered: 0, score: 0, wrong: [], picked: -1 };
+  go('question');
+  renderQuestion();
+}
+
+function renderHome() {
+  const s = app.settings;
+  const levelCounts = new Map(levelList().map((l) => [l, (app.studyByLevel.get(l) || []).length]));
+  $('#levels').innerHTML = levelList().map((l) => {
+    const n = levelCounts.get(l);
+    return '<label class="choice"><input type="checkbox" name="level" value="' + esc(l) + '"' +
+      (s.levels.indexOf(l) >= 0 ? ' checked' : '') + (n ? '' : ' disabled') + '> ' + esc(l) +
+      ' <span class="count">' + num(n) + ' từ</span></label>';
+  }).join('');
+  renderGroups();
+  $$('input[name=dir]').forEach((el) => { el.checked = s.dirs.indexOf(el.value) >= 0; });
+  $$('input[name=size]').forEach((el) => { el.checked = +el.value === s.size; });
+  renderPlan();
+  renderDataNote();
+  renderSaveStatus();
+}
+
+function renderPlan() {
+  const s = app.settings;
+  const ids = eligibleIds();
+  const c = planCounts(ids);
+  $('#stats').innerHTML = s.levels.length
+    ? esc(s.levels.join(', ')) + ': <b>' + num(c.total) + '</b> từ · đã học <b>' + num(c.seen) + '</b> · đã thuộc <b>' +
+      num(c.mastered) + '</b> · đến hạn <b>' + num(c.due) + '</b>'
+    : '';
+  $('#levels-error').textContent = s.levels.length ? '' : 'Chọn ít nhất một cấp độ.';
+  $('#dirs-error').textContent = s.dirs.length ? '' : 'Chọn ít nhất một chiều hỏi.';
+  $('#groups-error').textContent = ids.length || !s.levels.length ? '' : 'Không có từ nào trong các bộ từ đã chọn.';
+  const plan = s.levels.length && s.dirs.length ? chooseWords(ids, s.size) : { due: [], fresh: [], words: [] };
+  const n = plan.words.length;
+  const btn = $('#btn-start');
+  btn.disabled = !n;
+  btn.textContent = n ? 'Học ' + num(n) + ' câu' : 'Học';
+  const fromDue = Math.min(plan.due.length, n);
+  const fromFresh = Math.min(plan.fresh.length, n - fromDue);
+  const fromEarly = n - fromDue - fromFresh;
+  const parts = [];
+  if (fromDue) parts.push(num(fromDue) + ' câu ôn đến hạn');
+  if (fromFresh) parts.push(num(fromFresh) + ' từ mới');
+  if (fromEarly) parts.push(num(fromEarly) + ' câu ôn sớm (chưa đến hạn, ưu tiên từ yếu)');
+  const detail = parts.length ? parts.join(', ') + '.' : '';
+  $('#start-detail').textContent = detail;
+  $('#start-error').textContent = '';
+}
+
+function renderDataNote() {
+  const files = app.sources.concat(app.uploads.map((u) => u.file));
+  $('#data-note').textContent = 'Đang dùng ' + files.join(', ') + ': ' + num(eligibleCountAll()) + ' từ để học.';
+  $('#upload-list').innerHTML = app.uploads.map((u) =>
+    '<li>' + esc(u.file) + ' (thêm từ máy này) <button class="btn btn-secondary btn-small" data-remove-upload="' + esc(u.file) + '">Xóa</button></li>').join('');
+}
+
+function eligibleCountAll() {
+  let n = 0;
+  app.studyByLevel.forEach((ids) => { n += ids.length; });
+  return n;
+}
+
+function renderSaveStatus() {
+  const text = app.storageOk
+    ? 'Tiến độ được lưu trên trình duyệt này. Dùng “Sao lưu tiến độ” để chuyển sang máy khác.'
+    : 'Trình duyệt đang chặn lưu trữ: tiến độ sẽ mất khi đóng trang. Hãy bấm “Sao lưu tiến độ” trước khi rời đi.';
+  $$('.save-status').forEach((el) => { el.textContent = text; });
+}
+
+function entryHTML(id) {
+  const v = app.words.get(id);
+  if (!v) return '';
+  return '<div class="entry"><span class="k jp">' + esc(wordText(v)) + '</span>' +
+    (v.r && v.r !== v.k ? '<span class="r jp">' + esc(v.r) + '</span>' : '') +
+    '<span>' + esc(meaningOf(v)) + '</span><span class="lv">' + esc(v.l) + '</span>' +
+    (canSpeak() ? '<button class="btn btn-secondary btn-small" data-speak="' + esc(id) + '" aria-label="Nghe cách đọc">🔊</button>' : '') +
+    '</div>';
+}
+
+function renderQuestion() {
+  const S = app.session;
+  const q = S.items[S.i];
+  const w = app.words.get(q.w);
+  S.picked = -1;
+  $('#qpos').textContent = S.i + 1;
+  $('#qtotal').textContent = S.items.length;
+  $('#qscore').textContent = S.score;
+  const bar = $('#qbar'); bar.max = S.items.length; bar.value = S.i;
+  $('#qmeta').textContent = (q.dir === 'JP2VN' ? 'Nhật → Việt' : 'Việt → Nhật') + ' · ' + w.l;
+  const prompt = $('#qprompt');
+  prompt.textContent = q.prompt;
+  prompt.className = 'prompt' + (q.dir === 'JP2VN' ? ' jp' : '');
+  const reading = $('#qreading');
+  reading.innerHTML = '';
+  if (q.dir === 'JP2VN' && w.r && w.r !== q.prompt) {
+    const b = document.createElement('button');
+    b.className = 'btn btn-secondary btn-small';
+    b.textContent = 'Xem cách đọc';
+    b.onclick = revealReading;
+    reading.appendChild(b);
+  }
+  $('#qopts').innerHTML = q.options.map((o, idx) =>
+    '<li><button class="opt' + (q.dir === 'VN2JP' ? ' jp' : '') + '" data-idx="' + idx + '"><span class="key">' + (idx + 1) +
+    '</span><span>' + esc(o.text) + '</span></button></li>').join('');
+  $('#qfb').classList.add('hidden');
+  $('#btn-next').classList.add('hidden');
+  prompt.focus({ preventScroll: true });
+}
+
+function revealReading() {
+  const S = app.session;
+  const w = app.words.get(S.items[S.i].w);
+  if (!w || !w.r) return;
+  $('#qreading').innerHTML = '<span class="jp">' + esc(w.r) + '</span>';
+}
+
+function answer(idx) {
+  if (app.state !== 'question') return;
+  const S = app.session;
+  const q = S.items[S.i];
+  if (!q.options[idx]) return;
+  S.picked = idx;
+  const ok = q.options[idx].ok;
+  record(q.w, ok);
+  S.answered++;
+  if (ok) S.score++; else S.wrong.push({ w: q.w, picked: q.options[idx].id });
+  go('feedback');
+  renderFeedback();
+}
+
+function renderFeedback() {
+  const S = app.session;
+  const q = S.items[S.i];
+  const picked = q.options[S.picked];
+  $$('#qopts .opt').forEach((b, i) => {
+    b.disabled = true;
+    if (q.options[i].ok) b.classList.add('ok');
+    else if (i === S.picked) b.classList.add('ng');
+  });
+  $('#qscore').textContent = S.score;
+  $('#qbar').value = S.i + 1;
+  revealReading();
+  const verdict = $('#qverdict');
+  verdict.textContent = picked.ok ? '✔ Chính xác' : '✘ Chưa đúng';
+  verdict.className = 'verdict ' + (picked.ok ? 'ok' : 'ng');
+  $('#qanswer').innerHTML = entryHTML(q.w);
+  $('#qpicked').innerHTML = picked.ok ? '' : '<p class="label">Bạn đã chọn</p>' + entryHTML(picked.id);
+  const trapWord = app.words.get(q.trap);
+  $('#qtrap').innerHTML = trapWord && TRAP_LABEL[q.signal]
+    ? 'Bẫy chính: <span class="jp">' + esc(wordText(trapWord)) + '</span> (' + esc(TRAP_LABEL[q.signal]) + ')' : '';
+  const w = app.words.get(q.w);
+  const family = (app.families.get(w.f) || []).filter((id) => id !== q.w).slice(0, 6);
+  $('#qfam').innerHTML = family.length
+    ? 'Dễ nhầm với: ' + family.map((id) => {
+      const v = app.words.get(id);
+      return '<span class="jp">' + esc(wordText(v)) + (v.r && v.r !== v.k ? '（' + esc(v.r) + '）' : '') + '</span>';
+    }).join('、') : '';
+  $('#qfb').classList.remove('hidden');
+  const next = $('#btn-next');
+  next.textContent = S.i + 1 >= S.items.length ? 'Xem kết quả' : 'Câu tiếp theo';
+  next.classList.remove('hidden');
+  next.focus({ preventScroll: true });
+}
+
+function nextQuestion() {
+  if (app.state !== 'feedback') return;
+  const S = app.session;
+  if (S.i + 1 >= S.items.length) { finish(); return; }
+  S.i++;
+  go('question');
+  renderQuestion();
+}
+
+function finish() {
+  const S = app.session;
+  go('result');
+  const pct = S.answered ? Math.round(100 * S.score / S.answered) : 0;
+  $('#rscore').textContent = S.score + ' / ' + S.answered + ' (' + pct + '%)';
+  $('#rdetail').textContent = (S.answered < S.items.length ? 'Đã trả lời ' + S.answered + '/' + S.items.length + ' câu. ' : '') +
+    (S.wrong.length ? 'Các từ trả lời sai:' : 'Không sai câu nào.');
+  $('#rwrong').innerHTML = S.wrong.map((x) => {
+    const v = app.words.get(x.w);
+    const p = app.words.get(x.picked);
+    return '<tr><td class="jp">' + esc(wordText(v)) + '</td><td class="jp">' + esc(v.r && v.r !== v.k ? v.r : '—') + '</td><td>' +
+      esc(meaningOf(v)) + '</td><td><span class="jp">' + esc(wordText(p)) + '</span> · ' + esc(meaningOf(p)) + '</td></tr>';
+  }).join('');
+  renderPlan();
+  renderSaveStatus();
+  $('#rtable').classList.toggle('hidden', !S.wrong.length);
+  const retry = $('#btn-retry');
+  retry.classList.toggle('hidden', !S.wrong.length);
+  retry.textContent = 'Ôn lại ' + S.wrong.length + ' câu sai';
+  (S.wrong.length ? retry : $('#btn-home')).focus({ preventScroll: true });
+}
+
+function exitSession() {
+  if (app.session && app.session.answered) finish();
+  else go('home');
+}
+
+function record(wordId, ok) {
+  const p = Object.assign({ b: 1, s: 0, c: 0, w: 0, t: 0 }, app.progress[wordId]);
+  p.s++; p.t = Date.now();
+  if (ok) { p.c++; p.b = Math.min(5, p.b + 1); } else { p.w++; p.b = 1; }
+  app.progress[wordId] = p;
+  storageSet(STORE.progress, app.progress);
+}
+
+function canSpeak() { return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function'; }
+function speak(wordId) {
+  const v = app.words.get(wordId);
+  if (!v || !canSpeak()) return;
+  const u = new SpeechSynthesisUtterance(v.r || v.k);
+  u.lang = 'ja-JP';
+  const voice = speechSynthesis.getVoices().find((x) => /^ja/i.test(x.lang));
+  if (voice) u.voice = voice;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+function rowsOf(workbook, name) {
+  const sheet = workbook.Sheets[name];
+  return sheet ? XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: true }) : [];
+}
+
+function bookFrom(file, buffer, extra) {
+  const workbook = XLSX.read(buffer, { type: 'array' });
+  return Object.assign({ file, vocab: rowsOf(workbook, 'Vocab'), quiz: rowsOf(workbook, 'Quiz') }, extra || {});
+}
+
+function openUploads() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(UPLOAD_DB.name, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(UPLOAD_DB.store, { keyPath: 'file' });
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function uploadsDo(mode, action) {
+  return openUploads().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(UPLOAD_DB.store, mode);
+    const req = action(tx.objectStore(UPLOAD_DB.store));
+    tx.oncomplete = () => resolve(req && req.result);
+    tx.onerror = () => reject(tx.error);
+  }));
+}
+
+function readUploads() { return uploadsDo('readonly', (st) => st.getAll()).catch(() => []); }
+
+function fetchSource(source) {
+  return fetch(source.file, { cache: 'no-cache' }).then((res) => {
+    if (!res.ok) throw new Error(source.file + ' (' + res.status + ')');
+    return res.arrayBuffer();
+  }).then((buffer) => bookFrom(source.file.split('/').pop(), buffer, { legacyIds: source.legacyIds }));
+}
+
+function loadAll() {
+  if (typeof XLSX === 'undefined') {
+    $('#load-error').textContent = 'Không tải được thư viện đọc Excel. Kiểm tra kết nối mạng rồi thử lại.';
+    go('error');
+    return;
+  }
+  Promise.all([Promise.all(JlptData.SOURCES.map(fetchSource)), readUploads()])
+    .then(([books, uploads]) => {
+      app.sources = books.map((b) => b.file);
+      app.uploads = uploads || [];
+      loadData(JlptData.mergeWorkbooks(books.concat(app.uploads)));
+      go('home');
+    })
+    .catch((err) => {
+      $('#load-error').textContent = 'Không đọc được dữ liệu: ' + (err && err.message ? err.message : String(err));
+      go('error');
+    });
+}
+
+function addUploads(files) {
+  const error = $('#upload-error');
+  error.textContent = '';
+  Promise.all(Array.from(files).map((file) => file.arrayBuffer().then((buffer) => {
+    const book = bookFrom(file.name, buffer);
+    JlptData.mergeWorkbooks([book]);
+    return book;
+  }).catch((err) => {
+    const message = err && err.message ? err.message : String(err);
+    throw new Error(message.indexOf(file.name) === 0 ? message : file.name + ': ' + message);
+  })))
+    .then((books) => uploadsDo('readwrite', (st) => { books.forEach((b) => st.put(b)); }))
+    .then(() => { go('loading'); loadAll(); })
+    .catch((err) => { error.textContent = 'Không thêm được file. ' + (err && err.message ? err.message : String(err)); });
+}
+
+function removeUpload(file) {
+  uploadsDo('readwrite', (st) => st.delete(file)).then(() => { go('loading'); loadAll(); });
+}
+
+function backupProgress() {
+  const blob = new Blob([JSON.stringify(app.progress)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'jlpt-trainer-tien-do-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 0);
+}
+
+function restoreProgress(file) {
+  const note = $('#restore-note');
+  file.text().then((raw) => {
+    const incoming = JSON.parse(raw);
+    if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) throw new Error('bad');
+    let added = 0;
+    Object.keys(incoming).forEach((key) => {
+      const p = incoming[key];
+      if (!p || typeof p.t !== 'number' || typeof p.b !== 'number') return;
+      if (!app.progress[key] || app.progress[key].t < p.t) { app.progress[key] = p; added++; }
+    });
+    storageSet(STORE.progress, app.progress);
+    note.textContent = 'Đã khôi phục ' + num(added) + ' từ.';
+    renderPlan();
+  }).catch(() => { note.textContent = 'File tiến độ không hợp lệ.'; });
+}
+
+function readSettingsFromForm() {
+  const s = app.settings;
+  s.levels = $$('input[name=level]:checked').map((el) => el.value);
+  s.dirs = $$('input[name=dir]:checked').map((el) => el.value);
+  const shown = $$('input[name=group]');
+  const hiddenExcluded = s.excludedGroups.filter((g) => !shown.some((el) => el.value === g));
+  s.excludedGroups = hiddenExcluded.concat(shown.filter((el) => !el.checked).map((el) => el.value));
+  s.size = +(($('input[name=size]:checked') || { value: 20 }).value);
+  saveSettings();
+  renderPlan();
+}
+
+$('#scr-home').addEventListener('change', (e) => {
+  if (!e.target.matches('input')) return;
+  readSettingsFromForm();
+  if (e.target.name === 'level') { renderGroups(); renderPlan(); }
+});
+$('#btn-start').addEventListener('click', () => {
+  const s = app.settings;
+  const items = chooseWords(eligibleIds(), s.size).words;
+  if (!items.length) { $('#start-error').textContent = 'Không có từ nào khớp lựa chọn hiện tại.'; return; }
+  startSession(items);
+});
+$('#qopts').addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (b) answer(+b.dataset.idx); });
+$('#scr-quiz').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-speak]');
+  if (!b) return;
+  speak(b.dataset.speak);
+  if (app.state === 'feedback') $('#btn-next').focus({ preventScroll: true });
+});
+$('#btn-next').addEventListener('click', nextQuestion);
+$('#btn-exit').addEventListener('click', exitSession);
+$('#btn-home').addEventListener('click', () => go('home'));
+$('#btn-retry').addEventListener('click', () => startSession(shuffle(app.session.wrong.map((x) => x.w))));
+$('#btn-retry-load').addEventListener('click', () => { go('loading'); loadAll(); });
+$('#file-input').addEventListener('change', (e) => { if (e.target.files.length) addUploads(e.target.files); e.target.value = ''; });
+$('#restore-input').addEventListener('change', (e) => { if (e.target.files[0]) restoreProgress(e.target.files[0]); e.target.value = ''; });
+$('#btn-backup').addEventListener('click', backupProgress);
+$('#upload-list').addEventListener('click', (e) => { const b = e.target.closest('[data-remove-upload]'); if (b) removeUpload(b.dataset.removeUpload); });
+
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const onNext = e.target instanceof Element && e.target.id === 'btn-next';
+  if (app.state === 'question') {
+    if (e.key >= '1' && e.key <= '4') { answer(+e.key - 1); e.preventDefault(); }
+    else if (e.key === 'r' || e.key === 'R') { revealReading(); e.preventDefault(); }
+    else if (e.key === 'Escape') { exitSession(); e.preventDefault(); }
+  } else if (app.state === 'feedback') {
+    if ((e.key === 'Enter' || e.key === ' ') && !onNext) { nextQuestion(); e.preventDefault(); }
+    else if (e.key === 's' || e.key === 'S') { speak(app.session.items[app.session.i].w); e.preventDefault(); }
+    else if (e.key === 'Escape') { exitSession(); e.preventDefault(); }
+  }
+});
+
+loadAll();
+})();
+</script>
 </body>
 </html>
