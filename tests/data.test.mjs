@@ -9,7 +9,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const context = {};
 vm.createContext(context);
 vm.runInContext(read('data.js'), context, { filename: 'data.js' });
-const { mergeWorkbooks, migrateLegacyProgress, SOURCES } = context.JlptData;
+const { mergeWorkbooks, migrateLegacyProgress, relationText, SOURCES } = context.JlptData;
 
 const VOCAB = ['id', 'kanji', 'reading', 'vi', 'en', 'level', 'group', 'pos', 'script', 'family_id'];
 const QUIZ = ['id', 'direction', 'tier', 'prompt', 'answer', 'd1', 'd2', 'd3', 'd1_id', 'd2_id', 'd3_id', 'word_id', 'trap_id', 'signal'];
@@ -42,11 +42,24 @@ function testDuplicatesMergeIntoOneWord() {
   assert.equal(words.find((w) => w.k === '鉢').f, 'N2_Master.xlsx#7', 'family ids are scoped to their file');
 }
 
+function testEachWordKnowsItsFileAndId() {
+  const { words } = mergeWorkbooks([n2, n1]);
+  const iji = words.find((w) => w.k === '意地');
+  assert.deepEqual(JSON.parse(JSON.stringify(iji.src)), [['N2_Master.xlsx', 2, 'Cầu nối N3-N5'], ['N1_Master.xlsx', 1, 'N1 cốt lõi']], 'a merged word keeps the id it has in every file');
+}
+
 function testQuizReferencesFollowTheMerge() {
   const { quiz } = mergeWorkbooks([n2, n1]);
   assert.deepEqual(Array.from(quiz[0].o), ['辞書|じしょ', '意地|いじ', '意地|いじ']);
   assert.equal(quiz[1].w, '間柄|あいだがら');
   assert.deepEqual(Array.from(quiz[1].o), ['意地|いじ', '辞書|じしょ', '間柄|あいだがら'], 'ids are local to each file');
+}
+
+function testRelationNamesWhatTwoWordsShare() {
+  assert.equal(relationText({ k: '黒字', r: 'くろじ' }, { k: '漢字', r: 'かんじ' }), 'chung chữ 字', 'the shared kanji is named, wherever it sits');
+  assert.equal(relationText({ k: '紹介', r: 'しょうかい' }, { k: '照会', r: 'しょうかい' }), 'cùng cách đọc しょうかい');
+  assert.equal(relationText({ k: '空ろ', r: 'うつろ' }, { k: '生臭い', r: 'なまぐさい' }), '', 'no claim when nothing is shared');
+  assert.equal(relationText({ k: '上がる', r: 'あがる', f: 'x#1' }, { k: '揚げる', r: 'あげる', f: 'x#1' }), 'nằm trong cùng nhóm từ dễ nhầm');
 }
 
 function testLegacyProgressMovesToWordKeys() {
@@ -76,7 +89,9 @@ function testNoComments() {
 }
 
 testDuplicatesMergeIntoOneWord();
+testEachWordKnowsItsFileAndId();
 testQuizReferencesFollowTheMerge();
+testRelationNamesWhatTwoWordsShare();
 testLegacyProgressMovesToWordKeys();
 testMissingColumnsAreReported();
 testSourcesExist();

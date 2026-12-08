@@ -16,18 +16,17 @@
   --fs-xs:12px;--fs-sm:13px;--fs-md:15px;--fs-base:16px;--fs-lg:18px;--fs-xl:22px;--fs-2xl:26px;--fs-3xl:34px;--fs-4xl:44px;
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;
   --r-sm:6px;--r-md:8px;--r-lg:10px;
-  --w-page:760px;--h-progress:8px;--w-key:24px;
+  --w-page:760px;--h-progress:8px;--w-key:24px;--w-number:104px;--h-target:36px;
   accent-color:var(--c-primary);
 }
 *,*::before,*::after{box-sizing:border-box}
+html{scrollbar-gutter:stable}
 body{font-family:var(--font-ui);font-size:var(--fs-base);margin:0;padding:var(--sp-4);background:var(--c-bg);color:var(--c-text)}
 .jp{font-family:var(--font-jp)}
 .wrap{max-width:var(--w-page);margin:0 auto}
 header{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:baseline;justify-content:space-between;margin-bottom:var(--sp-3)}
 h1{font-size:var(--fs-xl);margin:0}
 h2{font-size:var(--fs-lg);margin:0 0 var(--sp-3)}
-.stats{margin:0;font-size:var(--fs-sm);color:var(--c-muted)}
-.stats b{color:var(--c-text)}
 .card{background:var(--c-surface);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:var(--sp-5);margin-bottom:var(--sp-4)}
 .hidden{display:none!important}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -43,13 +42,13 @@ legend{font-size:var(--fs-sm);color:var(--c-muted);padding:0;margin-bottom:var(-
 .choice:has(input:disabled){color:var(--c-disabled);cursor:not-allowed;background:var(--c-control)}
 .choice:has(input:focus-visible){box-shadow:var(--focus-ring)}
 .choice .count{color:var(--c-muted);font-size:var(--fs-sm)}
-.btn{display:inline-block;border:1px solid transparent;border-radius:var(--r-md);padding:var(--sp-3) var(--sp-5);font-size:var(--fs-base);cursor:pointer;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:var(--r-md);padding:var(--sp-3) var(--sp-5);font-size:var(--fs-base);cursor:pointer;font-family:inherit}
 .btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .btn-primary{background:var(--c-primary);color:var(--c-on-primary)}
 .btn-primary:hover{background:var(--c-primary-hover)}
 .btn-secondary{background:var(--c-control);color:var(--c-text);border-color:var(--c-border)}
 .btn-secondary:hover{background:var(--c-control-hover)}
-.btn-small{padding:var(--sp-1) var(--sp-3);font-size:var(--fs-sm)}
+.btn-small{padding:var(--sp-1) var(--sp-3);font-size:var(--fs-sm);min-height:var(--h-target)}
 .btn:disabled{background:var(--c-control-hover);color:var(--c-disabled);cursor:not-allowed;border-color:transparent}
 .btn-start{width:100%;font-size:var(--fs-lg);padding:var(--sp-4)}
 .hint{font-size:var(--fs-sm);color:var(--c-muted);margin:var(--sp-2) 0 0}
@@ -60,7 +59,15 @@ details{border-top:1px solid var(--c-border);margin-top:var(--sp-4);padding-top:
 summary{cursor:pointer;color:var(--c-muted);font-size:var(--fs-md)}
 summary:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--r-sm)}
 details[open] summary{margin-bottom:var(--sp-3)}
-select{font-size:var(--fs-md);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit}
+details details{border-top:none;margin-top:var(--sp-2);padding-top:0}
+.mastery{margin:var(--sp-2) 0 var(--sp-4)}
+.mastery-line{margin:0 0 var(--sp-2)}
+
+select,input[type=number]{font-size:var(--fs-md);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit}
+input[type=number]{width:var(--w-number)}
+input[aria-invalid=true]{border-color:var(--c-error)}
+.range-row{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center;font-size:var(--fs-md)}
+.range-row label{display:inline-flex;align-items:center;gap:var(--sp-2)}
 .data-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;margin-top:var(--sp-3)}
 a{color:var(--c-primary)}
 .quiz-top{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-3)}
@@ -83,23 +90,27 @@ progress{flex:1;height:var(--h-progress)}
 .opt.ok{border-color:var(--c-success);background:var(--c-success-bg)}
 .opt.ng{border-color:var(--c-error);background:var(--c-error-bg)}
 .opt:disabled{cursor:default}
-.feedback{margin-top:var(--sp-4);border-top:1px solid var(--c-border);padding-top:var(--sp-3)}
-.verdict{font-weight:700;margin:0 0 var(--sp-2)}
+.after{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-top:var(--sp-3)}
+.feedback{margin-top:var(--sp-3);border-top:1px solid var(--c-border);padding-top:var(--sp-3)}
+.verdict{font-weight:700;margin:0}
 .verdict.ok{color:var(--c-success)}.verdict.ng{color:var(--c-error)}
 .entry{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2) var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--c-control);margin-bottom:var(--sp-2)}
 .entry .k{font-size:var(--fs-2xl)}
 .entry .r{color:var(--c-muted);font-size:var(--fs-lg)}
 .entry .lv{color:var(--c-muted);font-size:var(--fs-sm)}
 .label{font-size:var(--fs-sm);color:var(--c-muted);margin:var(--sp-2) 0 var(--sp-1)}
-.related{font-size:var(--fs-md);color:var(--c-muted);margin:var(--sp-2) 0 0}
+.related{font-size:var(--fs-md);color:var(--c-muted);margin:0 0 var(--sp-2)}
+.related:empty{display:none}
 .related .jp{color:var(--c-text)}
 .actions{display:flex;gap:var(--sp-2);margin-top:var(--sp-4);flex-wrap:wrap}
 .keys{font-size:var(--fs-xs);color:var(--c-muted);margin-top:var(--sp-3)}
 kbd{background:var(--c-control);border:1px solid var(--c-border);border-radius:var(--r-sm);padding:0 var(--sp-1);font-size:var(--fs-xs)}
 .score{font-size:var(--fs-3xl);font-weight:700;margin:0 0 var(--sp-2)}
 table{width:100%;border-collapse:collapse;margin-top:var(--sp-3);font-size:var(--fs-md)}
-th,td{text-align:left;padding:var(--sp-2);border-bottom:1px solid var(--c-border);vertical-align:top}
+th,td{text-align:left;padding:var(--sp-2);border-bottom:1px solid var(--c-border);vertical-align:middle}
 th{font-size:var(--fs-sm);color:var(--c-muted);font-weight:400}
+.nowrap{white-space:nowrap}
+th.num,td.num{text-align:center}
 @media (max-width:520px){
   body{padding:var(--sp-2)}
   .card{padding:var(--sp-4)}
@@ -111,7 +122,6 @@ th{font-size:var(--fs-sm);color:var(--c-muted);font-weight:400}
 <div class="wrap">
 <header>
   <h1>JLPT Trainer</h1>
-  <p class="stats" id="stats"></p>
 </header>
 
 <section id="scr-loading" class="card" aria-live="polite">
@@ -126,25 +136,39 @@ th{font-size:var(--fs-sm);color:var(--c-muted);font-weight:400}
 
 <section id="scr-home" class="card hidden">
   <fieldset>
-    <legend>Cấp độ</legend>
-    <div class="choice-row" id="levels"></div>
-    <p class="field-error" id="levels-error"></p>
+    <legend>Bộ từ</legend>
+    <div class="choice-row" id="sets"></div>
   </fieldset>
   <fieldset>
-    <legend>Số câu mỗi lượt</legend>
-    <div class="choice-row">
-      <label class="choice"><input type="radio" name="size" value="10"> 10</label>
-      <label class="choice"><input type="radio" name="size" value="20"> 20</label>
-      <label class="choice"><input type="radio" name="size" value="50"> 50</label>
-      <label class="choice"><input type="radio" name="size" value="100"> 100</label>
+    <legend>Phạm vi</legend>
+    <div class="range-row">
+      <label>Từ số <input type="number" id="range-from" name="range-from" min="1" step="1" inputmode="numeric" aria-describedby="range-hint"></label>
+      <label>đến số <input type="number" id="range-to" name="range-to" min="1" step="1" inputmode="numeric" aria-describedby="range-hint"></label>
+      <button type="button" class="btn btn-secondary btn-small hidden" id="btn-range-all">Cả bộ</button>
     </div>
+    <p class="hint para" id="range-hint"></p>
+    <p class="field-error" id="range-error"></p>
   </fieldset>
+  <div class="mastery" id="mastery-block">
+    <p class="mastery-line" id="mastery"></p>
+    <p class="hint para">Đã thuộc: đúng 3 lần liên tiếp, mỗi lần vào ngày đến hạn ôn. Sau mỗi lần đúng, từ quay lại sau 1, 3, 7 rồi 16 ngày; ôn trước hạn không làm từ lên bậc, còn trả lời sai thì từ được ôn lại từ đầu.</p>
+  </div>
   <button class="btn btn-primary btn-start" id="btn-start"></button>
   <p class="hint" id="start-detail"></p>
   <p class="field-error" id="start-error" role="alert"></p>
+  <div class="actions hidden" id="weak-row"><button class="btn btn-secondary" id="btn-weak"></button></div>
 
   <details id="options">
     <summary>Tùy chọn</summary>
+    <fieldset>
+      <legend>Số câu mỗi lượt</legend>
+      <div class="choice-row">
+        <label class="choice"><input type="radio" name="size" value="10"> 10</label>
+        <label class="choice"><input type="radio" name="size" value="20"> 20</label>
+        <label class="choice"><input type="radio" name="size" value="50"> 50</label>
+        <label class="choice"><input type="radio" name="size" value="100"> 100</label>
+      </div>
+    </fieldset>
     <fieldset>
       <legend>Chiều hỏi</legend>
       <div class="choice-row">
@@ -153,8 +177,12 @@ th{font-size:var(--fs-sm);color:var(--c-muted);font-weight:400}
       </div>
       <p class="field-error" id="dirs-error"></p>
     </fieldset>
+    <fieldset id="speak-field">
+      <legend>Phát âm</legend>
+      <label class="choice"><input type="checkbox" name="autospeak"> Tự đọc từ sau khi trả lời</label>
+    </fieldset>
     <fieldset id="groups-field">
-      <legend>Bộ từ trong cấp độ đã chọn</legend>
+      <legend>Nhóm từ trong bộ</legend>
       <div class="choice-row" id="groups"></div>
       <p class="field-error" id="groups-error"></p>
     </fieldset>
@@ -169,8 +197,11 @@ th{font-size:var(--fs-sm);color:var(--c-muted);font-weight:400}
       <input type="file" id="file-input" accept=".xlsx" multiple class="visually-hidden">
     </div>
     <p class="field-error" id="upload-error" role="alert"></p>
-    <p class="hint para">File cần sheet <b>Vocab</b> với các cột <code>id, kanji, reading, vi, level</code> (thêm <code>en, group, pos, family_id</code> nếu có). Sheet <b>Quiz</b> là tùy chọn; từ nào chưa có câu hỏi sẽ được tạo câu hỏi tự động. File thêm ở đây chỉ lưu trên trình duyệt này.</p>
-    <p class="hint save-status" aria-live="polite"></p>
+    <details>
+      <summary>Định dạng file Excel</summary>
+      <p class="hint para">File cần sheet <b>Vocab</b> với các cột <code>id, kanji, reading, vi, level</code> (thêm <code>en, group, pos, family_id</code> nếu có). Sheet <b>Quiz</b> là tùy chọn; từ nào chưa có câu hỏi sẽ được tạo câu hỏi tự động. File thêm ở đây chỉ lưu trên trình duyệt này.</p>
+    </details>
+    <p class="hint" id="save-status" aria-live="polite"></p>
     <div class="data-actions">
       <button class="btn btn-secondary btn-small" id="btn-backup">Sao lưu tiến độ</button>
       <label class="btn btn-secondary btn-small" for="restore-input">Khôi phục tiến độ</label>
@@ -185,36 +216,52 @@ th{font-size:var(--fs-sm);color:var(--c-muted);font-weight:400}
     <button class="btn btn-secondary btn-small" id="btn-exit" aria-label="Kết thúc lượt học" title="Kết thúc lượt học (Esc)">✕</button>
     <progress id="qbar" aria-label="Tiến độ lượt học"></progress>
     <span class="counter"><b id="qpos">0</b>/<span id="qtotal">0</span> · Đúng <b id="qscore">0</b></span>
+    <button class="btn btn-secondary btn-small" id="btn-sound"></button>
   </div>
   <div class="qmeta" id="qmeta"></div>
   <div class="prompt" id="qprompt" tabindex="-1"></div>
   <div class="reading" id="qreading"></div>
   <ul class="opts" id="qopts"></ul>
-  <div class="feedback hidden" id="qfb" role="status">
-    <p class="verdict" id="qverdict"></p>
-    <div id="qanswer"></div>
+  <div class="after hidden" id="qafter">
+    <p class="verdict" id="qverdict" role="status"></p>
+    <button class="btn btn-primary" id="btn-next">Câu tiếp theo</button>
+  </div>
+  <div class="feedback hidden" id="qfb">
+    <p class="related" id="qrel"></p>
     <div id="qpicked"></div>
-    <p class="related" id="qtrap"></p>
+    <div id="qanswer"></div>
     <p class="related" id="qfam"></p>
   </div>
-  <div class="actions">
-    <button class="btn btn-primary hidden" id="btn-next">Câu tiếp theo</button>
-  </div>
-  <p class="keys" id="qkeys"><kbd>1</kbd>–<kbd>4</kbd> chọn · <kbd>R</kbd> cách đọc · <kbd>Enter</kbd> câu tiếp · <kbd>Esc</kbd> kết thúc</p>
+  <p class="keys" id="qkeys"></p>
 </section>
 
 <section id="scr-result" class="card hidden">
-  <h2>Kết quả</h2>
+  <h2 id="rtitle">Kết quả</h2>
   <p class="score" id="rscore"></p>
-  <p class="hint" id="rdetail"></p>
-  <table id="rtable" class="hidden">
-    <thead><tr><th>Từ</th><th>Cách đọc</th><th>Nghĩa</th><th>Bạn đã chọn</th></tr></thead>
-    <tbody id="rwrong"></tbody>
-  </table>
-  <p class="hint save-status" aria-live="polite"></p>
+  <p class="mastery-line" id="rmastery"></p>
   <div class="actions">
+    <button class="btn btn-primary hidden" id="btn-continue"></button>
     <button class="btn btn-primary hidden" id="btn-retry">Ôn lại câu sai</button>
     <button class="btn btn-secondary" id="btn-home">Về trang chính</button>
+  </div>
+  <p class="hint" id="rdetail"></p>
+  <table id="rtable" class="hidden">
+    <thead><tr><th>Từ</th><th>Cách đọc</th><th>Nghĩa</th><th>Bạn đã chọn</th><th><span class="visually-hidden">Nghe</span></th></tr></thead>
+    <tbody id="rwrong"></tbody>
+  </table>
+  <p class="field-error" id="result-save-status" role="alert"></p>
+</section>
+
+<section id="scr-weak" class="card hidden">
+  <h2>Từ hay sai</h2>
+  <p class="hint" id="wdetail"></p>
+  <table>
+    <thead><tr><th>Từ</th><th>Cách đọc</th><th>Nghĩa</th><th class="num">Số lần sai</th><th><span class="visually-hidden">Nghe</span></th></tr></thead>
+    <tbody id="wlist"></tbody>
+  </table>
+  <div class="actions">
+    <button class="btn btn-primary" id="btn-weak-start"></button>
+    <button class="btn btn-secondary" id="btn-weak-home">Về trang chính</button>
   </div>
 </section>
 </div>
@@ -225,30 +272,29 @@ th{font-size:var(--fs-sm);color:var(--c-muted);font-weight:400}
 (() => {
 'use strict';
 
-const STORE = { settings: 'jlpt.settings.v1', progress: 'jlpt.progress.v2', legacyProgress: 'n2trainer.progress.v1' };
+const STORE = { settings: 'jlpt.settings.v1', progress: 'jlpt.progress.v2', legacyProgress: 'n2trainer.progress.v1', session: 'jlpt.session.v1' };
 const UPLOAD_DB = { name: 'jlpt-trainer', store: 'uploads' };
-const STANDARD_LEVELS = ['N1', 'N2', 'N3', 'N4', 'N5'];
 const BOX_WAIT_DAYS = [0, 0, 1, 3, 7, 16];
 const MASTERED_BOX = 4;
 const DAY_MS = 86400000;
 const DIRS = ['JP2VN', 'VN2JP'];
+const SIZES = [10, 20, 50, 100];
+const WEAK_LIST_MAX = 200;
 const DISTRACTOR_ONLY_GROUP = JlptData.DISTRACTOR_ONLY_GROUP;
-const TRAP_LABEL = {
-  homophone: 'đồng âm, khác chữ Hán', 'tr-intr': 'cặp tự động từ / tha động từ', kanji1: 'chung chữ Hán đầu',
-  kanji2: 'chung chữ Hán cuối', kanji: 'chung chữ Hán', sound: 'âm đọc gần giống', semantic: 'cùng trường nghĩa',
-  family: 'cùng nhóm dễ nhầm',
-};
+const SESSION_KIND = { normal: '', retry: 'Ôn lại câu sai', weak: 'Từ hay sai' };
+const STORAGE_BLOCKED = 'Trình duyệt đang chặn lưu trữ: tiến độ sẽ mất khi đóng trang. Hãy vào “Dữ liệu và tiến độ” và bấm “Sao lưu tiến độ” trước khi rời đi.';
 
 const TRANSITIONS = {
-  loading: ['home', 'error'],
+  loading: ['home', 'error', 'question'],
   error: ['loading'],
-  home: ['question', 'loading'],
+  home: ['question', 'loading', 'weak'],
+  weak: ['question', 'home'],
   question: ['feedback', 'result', 'home'],
-  feedback: ['question', 'result', 'home'],
+  feedback: ['question', 'result'],
   result: ['question', 'home'],
 };
 const SCREEN_OF = {
-  loading: 'scr-loading', error: 'scr-error', home: 'scr-home',
+  loading: 'scr-loading', error: 'scr-error', home: 'scr-home', weak: 'scr-weak',
   question: 'scr-quiz', feedback: 'scr-quiz', result: 'scr-result',
 };
 
@@ -261,7 +307,7 @@ const app = {
   byKanji: new Map(),
   byLevelPos: new Map(),
   byLevel: new Map(),
-  studyByLevel: new Map(),
+  sets: new Map(),
   allIds: [],
   progress: {},
   sources: [],
@@ -277,22 +323,22 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const num = (n) => Number(n).toLocaleString('vi-VN');
-const timeText = (d) => d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
 
 function storageGet(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
 function storageSet(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); app.storageOk = true; } catch (e) { app.storageOk = false; }
 }
+function storageRemove(key) { try { localStorage.removeItem(key); } catch (e) { app.storageOk = false; } }
 
 function go(next) {
   if (TRANSITIONS[app.state].indexOf(next) < 0) throw new Error('Chuyển trạng thái không hợp lệ: ' + app.state + ' → ' + next);
   app.state = next;
   const screen = SCREEN_OF[next];
-  ['scr-loading', 'scr-error', 'scr-home', 'scr-quiz', 'scr-result'].forEach((id) => $('#' + id).classList.toggle('hidden', id !== screen));
+  Array.from(new Set(Object.values(SCREEN_OF))).forEach((id) => $('#' + id).classList.toggle('hidden', id !== screen));
   if (next === 'home') renderHome();
 }
 
-function meaningOf(v) { return v.m || v.e || ''; }
+function meaningOf(v) { const m = v.m || v.e || ''; return m.charAt(0).toUpperCase() + m.slice(1); }
 function wordText(v) { return v.k || v.r; }
 function optionText(v, dir) { return dir === 'JP2VN' ? meaningOf(v) : wordText(v); }
 function isKanji(ch) { return /[㐀-鿿]/.test(ch); }
@@ -300,16 +346,28 @@ function addTo(map, key, id) { if (!key) return; if (!map.has(key)) map.set(key,
 
 function loadData(merged) {
   app.words = new Map(); app.curated = new Map(); app.families = new Map();
-  app.byReading = new Map(); app.byKanji = new Map(); app.byLevelPos = new Map(); app.byLevel = new Map(); app.studyByLevel = new Map();
+  app.byReading = new Map(); app.byKanji = new Map(); app.byLevelPos = new Map(); app.byLevel = new Map();
+  app.sets = new Map();
+  const names = new Map(JlptData.SOURCES.map((s) => [s.file.split('/').pop(), s.name]));
   merged.words.forEach((v) => {
     if (!wordText(v) || !meaningOf(v)) return;
     app.words.set(v.i, v);
     addTo(app.families, v.f, v.i);
     addTo(app.byReading, v.r, v.i);
     addTo(app.byLevel, v.l, v.i);
-    if (v.g !== DISTRACTOR_ONLY_GROUP) addTo(app.studyByLevel, v.l, v.i);
     addTo(app.byLevelPos, v.l + '|' + v.p, v.i);
     new Set(Array.from(v.k || '').filter(isKanji)).forEach((ch) => addTo(app.byKanji, ch, v.i));
+    v.src.forEach(([file, n, group]) => {
+      if (!app.sets.has(file)) app.sets.set(file, { file, name: names.get(file) || file.replace(/\.xlsx$/i, ''), min: n, max: n, rows: [] });
+      const set = app.sets.get(file);
+      set.min = Math.min(set.min, n); set.max = Math.max(set.max, n);
+      if (group !== DISTRACTOR_ONLY_GROUP) set.rows.push([n, v.i, group]);
+    });
+  });
+  app.sets.forEach((set, file) => {
+    set.rows.sort((a, b) => a[0] - b[0]);
+    set.count = new Set(set.rows.map((r) => r[1])).size;
+    if (!set.count) app.sets.delete(file);
   });
   app.allIds = Array.from(app.words.keys());
   merged.quiz.forEach((q) => {
@@ -321,57 +379,78 @@ function loadData(merged) {
     app.progress = JlptData.migrateLegacyProgress(storageGet(STORE.legacyProgress), merged.legacy);
     storageSet(STORE.progress, app.progress);
   }
-  app.settings = normalizeSettings(storageGet(STORE.settings));
 }
 
-function levelList() {
-  const present = Array.from(app.studyByLevel.keys());
-  return STANDARD_LEVELS.concat(present.filter((l) => STANDARD_LEVELS.indexOf(l) < 0).sort());
+function setOf(file) { return app.sets.get(file); }
+function setList() { return Array.from(app.sets.values()).sort((a, b) => a.name.localeCompare(b.name, 'vi')); }
+function setForLevels(levels) {
+  const inLevels = (set) => set.rows.filter(([, id]) => levels.indexOf(app.words.get(id).l) >= 0).length;
+  return setList().reduce((best, set) => (!best || inLevels(set) > inLevels(best) ? set : best), null);
 }
-function groupCounts(levels) {
+function groupKey(set, group) { return set.file + '|' + group; }
+function groupCounts(set) {
   const counts = new Map();
-  levels.forEach((l) => (app.studyByLevel.get(l) || []).forEach((id) => {
-    const g = app.words.get(id).g;
-    counts.set(g, (counts.get(g) || 0) + 1);
-  }));
-  return Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  set.rows.forEach(([, , g]) => counts.set(g, (counts.get(g) || 0) + 1));
+  return Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0], 'vi'));
 }
 
 function renderGroups() {
   const s = app.settings;
-  const groups = groupCounts(s.levels);
+  const set = setOf(s.set);
+  const groups = groupCounts(set);
   $('#groups-field').classList.toggle('hidden', groups.length < 2);
   $('#groups').innerHTML = groups.map(([g, n]) =>
     '<label class="choice"><input type="checkbox" name="group" value="' + esc(g) + '"' +
-    (s.excludedGroups.indexOf(g) < 0 ? ' checked' : '') + '> ' + esc(g) + ' <span class="count">' + num(n) + ' từ</span></label>').join('');
+    (s.excludedGroups.indexOf(groupKey(set, g)) < 0 ? ' checked' : '') + '> ' + esc(g) + ' <span class="count">' + num(n) + ' từ</span></label>').join('');
 }
 
 function normalizeSettings(saved) {
-  const present = levelList().filter((l) => app.studyByLevel.has(l));
-  const defaultLevels = present.filter((l) => l === 'N1' || l === 'N2');
-  const s = Object.assign({
-    levels: defaultLevels.length ? defaultLevels : present,
-    excludedGroups: [],
-    dirs: DIRS.slice(),
-    size: 20,
-  }, saved || {});
-  s.levels = s.levels.filter((l) => app.studyByLevel.has(l));
-  s.dirs = s.dirs.filter((d) => DIRS.indexOf(d) >= 0);
-  if ([10, 20, 50, 100].indexOf(+s.size) < 0) s.size = 20;
-  s.size = +s.size;
-  return s;
+  const old = saved || {};
+  const numberOrNaN = (v) => (typeof v === 'number' ? v : NaN);
+  const oldRange = old.pick === 'range' && old.range ? old.range : null;
+  const set = setOf(old.set) || (oldRange && setOf(oldRange.file)) || setForLevels(Array.isArray(old.levels) ? old.levels : ['N1', 'N2']);
+  const kept = old.set === set.file ? old : oldRange && oldRange.file === set.file ? oldRange : null;
+  return {
+    set: set.file,
+    from: kept ? numberOrNaN(kept.from) : set.min,
+    to: kept ? numberOrNaN(kept.to) : set.max,
+    excludedGroups: old.set && Array.isArray(old.excludedGroups) ? old.excludedGroups : [],
+    dirs: Array.isArray(old.dirs) ? old.dirs.filter((d) => DIRS.indexOf(d) >= 0) : DIRS.slice(),
+    size: SIZES.indexOf(+old.size) >= 0 ? +old.size : 20,
+    autoSpeak: old.autoSpeak !== false,
+  };
 }
 function saveSettings() { storageSet(STORE.settings, app.settings); }
 
 function isDue(p) { return p && p.s > 0 && (Date.now() - p.t) >= BOX_WAIT_DAYS[p.b] * DAY_MS; }
 
-function eligibleIds() {
+function rangeProblem(s) {
+  const whole = (n) => Number.isInteger(n) && n >= 1;
+  if (!whole(s.from) || !whole(s.to)) return 'Nhập số nguyên từ 1 trở lên cho cả hai ô.';
+  if (s.from > s.to) return 'Số bắt đầu phải nhỏ hơn hoặc bằng số kết thúc.';
+  return '';
+}
+
+function isWholeSet(s) { const set = setOf(s.set); return s.from === set.min && s.to === set.max; }
+
+function eligible() {
   const s = app.settings;
-  const ids = [];
-  s.levels.forEach((l) => (app.studyByLevel.get(l) || []).forEach((id) => {
-    if (s.excludedGroups.indexOf(app.words.get(id).g) < 0) ids.push(id);
-  }));
-  return ids;
+  const set = setOf(s.set);
+  const out = [];
+  if (rangeProblem(s)) return out;
+  const seen = new Set();
+  set.rows.forEach(([n, id, g]) => {
+    if (n < s.from || n > s.to || seen.has(id) || s.excludedGroups.indexOf(groupKey(set, g)) >= 0) return;
+    seen.add(id);
+    out.push({ n, id });
+  });
+  return out;
+}
+function eligibleIds() { return eligible().map((x) => x.id); }
+
+function scopeText() {
+  const s = app.settings;
+  return setOf(s.set).name + (isWholeSet(s) ? '' : ' (số ' + num(s.from) + '–' + num(s.to) + ')');
 }
 
 function planCounts(ids) {
@@ -385,14 +464,21 @@ function planCounts(ids) {
   });
   return { total: ids.length, due, fresh, seen, mastered };
 }
+function masteredCount() { return planCounts(eligibleIds()).mastered; }
 
 function chooseWords(ids, size) {
   const weakestOldestFirst = (a, b) => { const pa = app.progress[a], pb = app.progress[b]; return (pa.b - pb.b) || (pa.t - pb.t); };
   const seen = (id) => app.progress[id] && app.progress[id].s;
   const due = ids.filter((id) => isDue(app.progress[id])).sort(weakestOldestFirst);
-  const fresh = shuffle(ids.filter((id) => !seen(id)));
+  const fresh = ids.filter((id) => !seen(id));
   const early = ids.filter((id) => seen(id) && !isDue(app.progress[id])).sort(weakestOldestFirst);
   return { due, fresh, early, words: due.concat(fresh, early).slice(0, size) };
+}
+
+function weakIds() {
+  const p = app.progress;
+  return eligibleIds().filter((id) => p[id] && p[id].w > 0 && p[id].b < MASTERED_BOX)
+    .sort((a, b) => (p[b].w - p[a].w) || (p[b].w / p[b].s - p[a].w / p[a].s));
 }
 
 function sampleFrom(list, count, accept) {
@@ -402,49 +488,50 @@ function sampleFrom(list, count, accept) {
   }
 }
 
+function meaningHead(v) { return meaningOf(v).split(/[,;(、]/)[0].trim().toLowerCase(); }
+
 function buildDistractors(w, dir) {
   const used = new Set([w.i]);
   const texts = new Set([optionText(w, dir)]);
   const picks = [];
-  let trap = 0, signal = '';
-  const tryAdd = (id, sig) => {
+  const tryAdd = (id, anyPos) => {
     if (picks.length >= 3 || used.has(id)) return false;
     const v = app.words.get(id);
     if (!v) return false;
     const t = optionText(v, dir);
-    if (!t || texts.has(t) || meaningOf(v) === meaningOf(w)) return false;
-    if (dir === 'JP2VN' && w.m && !v.m) return false;
+    if (!t || texts.has(t) || meaningHead(v) === meaningHead(w)) return false;
+    if (dir === 'JP2VN' && ((w.m && !v.m) || (v.k && v.k === w.k))) return false;
+    if (!anyPos && w.p && v.p && v.p !== w.p) return false;
     used.add(id); texts.add(t); picks.push(id);
-    if (!trap) { trap = id; signal = sig; }
     return true;
   };
   const near = [];
-  (app.families.get(w.f) || []).forEach((id) => near.push([id, 'family']));
-  (app.byReading.get(w.r) || []).forEach((id) => near.push([id, 'homophone']));
+  (app.families.get(w.f) || []).forEach((id) => near.push([id, 0]));
+  (app.byReading.get(w.r) || []).forEach((id) => near.push([id, 1]));
   new Set(Array.from(w.k || '').filter(isKanji)).forEach((ch) => {
-    shuffle((app.byKanji.get(ch) || []).slice()).slice(0, 12).forEach((id) => near.push([id, 'kanji']));
+    shuffle((app.byKanji.get(ch) || []).slice()).slice(0, 12).forEach((id) => near.push([id, 2]));
   });
-  const order = { family: 0, homophone: 1, kanji: 2 };
-  shuffle(near).sort((a, b) => order[a[1]] - order[b[1]]);
-  for (let i = 0; i < near.length && picks.length < 2; i++) tryAdd(near[i][0], near[i][1]);
-  sampleFrom(app.byLevelPos.get(w.l + '|' + w.p), 3 - picks.length, (id) => tryAdd(id, ''));
-  sampleFrom(app.byLevel.get(w.l), 3 - picks.length, (id) => tryAdd(id, ''));
-  sampleFrom(app.allIds, 3 - picks.length, (id) => tryAdd(id, ''));
-  return { ids: picks, trap, signal };
+  shuffle(near).sort((a, b) => a[1] - b[1]);
+  for (let i = 0; i < near.length && picks.length < 2; i++) tryAdd(near[i][0]);
+  sampleFrom(app.byLevelPos.get(w.l + '|' + w.p), 3 - picks.length, (id) => tryAdd(id));
+  sampleFrom(app.byLevel.get(w.l), 3 - picks.length, (id) => tryAdd(id));
+  sampleFrom(app.allIds, 3 - picks.length, (id) => tryAdd(id));
+  sampleFrom(app.allIds, 3 - picks.length, (id) => tryAdd(id, true));
+  return picks;
 }
 
-function makeQuestion(wordId) {
+function makeQuestion(wordId, rebuild) {
   const w = app.words.get(wordId);
   const dirs = app.settings.dirs;
-  const curated = (app.curated.get(wordId) || []).filter((q) => dirs.indexOf(q.d) >= 0 && q.o.every((id) => app.words.has(id)));
-  let dir, ids, trap, signal, quizText = [];
+  const seen = !!(app.progress[wordId] && app.progress[wordId].s);
+  const curated = rebuild || seen ? [] : (app.curated.get(wordId) || []).filter((q) => dirs.indexOf(q.d) >= 0 && q.o.every((id) => app.words.has(id)));
+  let dir, ids, quizText = [];
   if (curated.length) {
     const c = pick(curated);
-    dir = c.d; ids = c.o; trap = c.x; signal = c.g; quizText = c.t;
+    dir = c.d; ids = c.o; quizText = c.t;
   } else {
     dir = pick(dirs);
-    const built = buildDistractors(w, dir);
-    ids = built.ids; trap = built.trap; signal = built.signal;
+    ids = buildDistractors(w, dir);
   }
   const distractorText = (id, k) => {
     const v = app.words.get(id);
@@ -452,27 +539,60 @@ function makeQuestion(wordId) {
   };
   const options = shuffle([{ id: w.i, ok: true, text: optionText(w, dir) }]
     .concat(ids.map((id, k) => ({ id, ok: false, text: distractorText(id, k) }))));
-  return { w: wordId, dir, prompt: dir === 'JP2VN' ? wordText(w) : meaningOf(w), options, trap, signal };
+  return { w: wordId, dir, prompt: dir === 'JP2VN' ? wordText(w) : meaningOf(w), options, isNew: !seen };
 }
 
-function startSession(wordIds) {
-  app.session = { items: wordIds.map(makeQuestion), i: 0, answered: 0, score: 0, wrong: [], picked: -1 };
+function saveSession() { storageSet(STORE.session, app.session); }
+function clearSession() { storageRemove(STORE.session); }
+function resumable(S) {
+  return !!S && Array.isArray(S.items) && Number.isInteger(S.i) && S.i >= 0 && S.i < S.items.length && SESSION_KIND[S.kind] !== undefined &&
+    S.items.every((q) => app.words.has(q.w) && Array.isArray(q.options) && q.options.every((o) => app.words.has(o.id))) &&
+    (S.phase === 'question' || (S.phase === 'feedback' && S.answered >= 1 && !!S.items[S.i].options[S.picked]));
+}
+
+function startSession(wordIds, kind) {
+  app.session = {
+    kind, items: wordIds.map((id) => makeQuestion(id, kind !== 'normal')), i: 0, phase: 'question',
+    answered: 0, score: 0, wrong: [], picked: -1, before: masteredCount(),
+  };
+  saveSession();
+  go('question');
+  renderQuestion();
+}
+
+function resumeSession() {
+  const S = app.session;
+  const picked = S.picked;
+  go('question');
+  renderQuestion();
+  if (S.phase !== 'feedback') return;
+  S.picked = picked;
+  go('feedback');
+  renderFeedback();
+}
+
+function remainingQuestions(S) { return S.items.length - S.i - (S.phase === 'feedback' ? 1 : 0); }
+
+function continueSession() {
+  const S = app.session;
+  if (S.phase === 'feedback') { S.i++; S.phase = 'question'; }
+  saveSession();
   go('question');
   renderQuestion();
 }
 
 function renderHome() {
   const s = app.settings;
-  const levelCounts = new Map(levelList().map((l) => [l, (app.studyByLevel.get(l) || []).length]));
-  $('#levels').innerHTML = levelList().map((l) => {
-    const n = levelCounts.get(l);
-    return '<label class="choice"><input type="checkbox" name="level" value="' + esc(l) + '"' +
-      (s.levels.indexOf(l) >= 0 ? ' checked' : '') + (n ? '' : ' disabled') + '> ' + esc(l) +
-      ' <span class="count">' + num(n) + ' từ</span></label>';
-  }).join('');
-  renderGroups();
+  $('#sets').innerHTML = setList().map((set) =>
+    '<label class="choice"><input type="radio" name="set" value="' + esc(set.file) + '"' + (set.file === s.set ? ' checked' : '') + '> ' +
+    esc(set.name) + ' <span class="count">' + num(set.count) + ' từ</span></label>').join('');
+  $('#range-from').value = Number.isFinite(s.from) ? s.from : '';
+  $('#range-to').value = Number.isFinite(s.to) ? s.to : '';
   $$('input[name=dir]').forEach((el) => { el.checked = s.dirs.indexOf(el.value) >= 0; });
   $$('input[name=size]').forEach((el) => { el.checked = +el.value === s.size; });
+  $('#speak-field').classList.toggle('hidden', !canSpeak());
+  $('input[name=autospeak]').checked = s.autoSpeak;
+  renderGroups();
   renderPlan();
   renderDataNote();
   renderSaveStatus();
@@ -480,16 +600,24 @@ function renderHome() {
 
 function renderPlan() {
   const s = app.settings;
-  const ids = eligibleIds();
+  const set = setOf(s.set);
+  const list = eligible();
+  const ids = list.map((x) => x.id);
   const c = planCounts(ids);
-  $('#stats').innerHTML = s.levels.length
-    ? esc(s.levels.join(', ')) + ': <b>' + num(c.total) + '</b> từ · đã học <b>' + num(c.seen) + '</b> · đã thuộc <b>' +
-      num(c.mastered) + '</b> · đến hạn <b>' + num(c.due) + '</b>'
-    : '';
-  $('#levels-error').textContent = s.levels.length ? '' : 'Chọn ít nhất một cấp độ.';
+  const badRange = rangeProblem(s);
+  const groupsOff = s.excludedGroups.some((g) => g.indexOf(set.file + '|') === 0);
+  $('#range-hint').textContent = 'Số là cột id trong file ' + set.file + '. Bộ này đánh số từ ' + num(set.min) + ' đến ' + num(set.max) + '.';
+  const rangeEmpty = !badRange && !set.rows.some(([n]) => n >= s.from && n <= s.to);
+  const rangeError = badRange || (rangeEmpty ? 'Khoảng này không có từ nào để học.' : '');
+  $('#range-error').textContent = rangeError;
+  ['#range-from', '#range-to'].forEach((sel) => $(sel).setAttribute('aria-invalid', rangeError ? 'true' : 'false'));
+  $('#btn-range-all').classList.toggle('hidden', isWholeSet(s));
+  $('#groups-error').textContent = !ids.length && !rangeError && groupsOff ? 'Không có từ nào trong các nhóm đã chọn.' : '';
   $('#dirs-error').textContent = s.dirs.length ? '' : 'Chọn ít nhất một chiều hỏi.';
-  $('#groups-error').textContent = ids.length || !s.levels.length ? '' : 'Không có từ nào trong các bộ từ đã chọn.';
-  const plan = s.levels.length && s.dirs.length ? chooseWords(ids, s.size) : { due: [], fresh: [], words: [] };
+  if ($('#groups-error').textContent || $('#dirs-error').textContent) $('#options').open = true;
+  $('#mastery-block').classList.toggle('hidden', !ids.length);
+  $('#mastery').innerHTML = 'Đã thuộc <b>' + num(c.mastered) + '</b>/' + num(c.total) + ' từ · đang học ' + num(c.seen - c.mastered) + ' · chưa học ' + num(c.fresh);
+  const plan = s.dirs.length ? chooseWords(ids, s.size) : { due: [], fresh: [], words: [] };
   const n = plan.words.length;
   const btn = $('#btn-start');
   btn.disabled = !n;
@@ -497,33 +625,36 @@ function renderPlan() {
   const fromDue = Math.min(plan.due.length, n);
   const fromFresh = Math.min(plan.fresh.length, n - fromDue);
   const fromEarly = n - fromDue - fromFresh;
+  const numberOf = new Map(list.map((x) => [x.id, x.n]));
   const parts = [];
   if (fromDue) parts.push(num(fromDue) + ' câu ôn đến hạn');
-  if (fromFresh) parts.push(num(fromFresh) + ' từ mới');
+  if (fromFresh) parts.push(num(fromFresh) + ' từ mới, bắt đầu từ số ' + num(numberOf.get(plan.fresh[0])));
   if (fromEarly) parts.push(num(fromEarly) + ' câu ôn sớm (chưa đến hạn, ưu tiên từ yếu)');
-  const detail = parts.length ? parts.join(', ') + '.' : '';
-  $('#start-detail').textContent = detail;
+  $('#start-detail').textContent = parts.length ? 'Lượt này: ' + parts.join('; ') + '.' : '';
   $('#start-error').textContent = '';
+  const weak = weakIds().length;
+  const weakBtn = $('#btn-weak');
+  $('#weak-row').classList.toggle('hidden', !weak);
+  weakBtn.textContent = 'Xem từ hay sai (' + num(weak) + ')';
 }
 
 function renderDataNote() {
   const files = app.sources.concat(app.uploads.map((u) => u.file));
-  $('#data-note').textContent = 'Đang dùng ' + files.join(', ') + ': ' + num(eligibleCountAll()) + ' từ để học.';
+  const studyable = new Set();
+  app.sets.forEach((set) => set.rows.forEach((r) => studyable.add(r[1])));
+  $('#data-note').textContent = 'Đang dùng ' + files.join(', ') + ': ' + num(studyable.size) + ' từ khác nhau để học (một từ có trong nhiều bộ chỉ tính một lần).';
   $('#upload-list').innerHTML = app.uploads.map((u) =>
     '<li>' + esc(u.file) + ' (thêm từ máy này) <button class="btn btn-secondary btn-small" data-remove-upload="' + esc(u.file) + '">Xóa</button></li>').join('');
 }
 
-function eligibleCountAll() {
-  let n = 0;
-  app.studyByLevel.forEach((ids) => { n += ids.length; });
-  return n;
+function renderSaveStatus() {
+  $('#save-status').textContent = app.storageOk ? 'Tiến độ được lưu trên trình duyệt này.' : STORAGE_BLOCKED;
+  $('#result-save-status').textContent = app.storageOk ? '' : STORAGE_BLOCKED;
 }
 
-function renderSaveStatus() {
-  const text = app.storageOk
-    ? 'Tiến độ được lưu trên trình duyệt này. Dùng “Sao lưu tiến độ” để chuyển sang máy khác.'
-    : 'Trình duyệt đang chặn lưu trữ: tiến độ sẽ mất khi đóng trang. Hãy bấm “Sao lưu tiến độ” trước khi rời đi.';
-  $$('.save-status').forEach((el) => { el.textContent = text; });
+function speakButton(id) {
+  const v = app.words.get(id);
+  return canSpeak() && v ? '<button class="btn btn-secondary btn-small" data-speak="' + esc(id) + '" aria-label="Nghe ' + esc(wordText(v)) + '">🔊 Nghe</button>' : '';
 }
 
 function entryHTML(id) {
@@ -531,9 +662,17 @@ function entryHTML(id) {
   if (!v) return '';
   return '<div class="entry"><span class="k jp">' + esc(wordText(v)) + '</span>' +
     (v.r && v.r !== v.k ? '<span class="r jp">' + esc(v.r) + '</span>' : '') +
-    '<span>' + esc(meaningOf(v)) + '</span><span class="lv">' + esc(v.l) + '</span>' +
-    (canSpeak() ? '<button class="btn btn-secondary btn-small" data-speak="' + esc(id) + '" aria-label="Nghe cách đọc">🔊</button>' : '') +
-    '</div>';
+    '<span>' + esc(meaningOf(v)) + '</span><span class="lv">' + esc(v.l) + '</span>' + speakButton(id) + '</div>';
+}
+
+function wordCells(v) {
+  return '<td class="jp nowrap">' + esc(wordText(v)) + '</td><td class="jp nowrap">' + esc(v.r && v.r !== v.k ? v.r : '—') + '</td><td>' + esc(meaningOf(v)) + '</td>';
+}
+
+function renderSoundToggle() {
+  const b = $('#btn-sound');
+  b.classList.toggle('hidden', !canSpeak());
+  b.textContent = app.settings.autoSpeak ? '🔊 Tự đọc: bật' : '🔇 Tự đọc: tắt';
 }
 
 function renderQuestion() {
@@ -545,7 +684,11 @@ function renderQuestion() {
   $('#qtotal').textContent = S.items.length;
   $('#qscore').textContent = S.score;
   const bar = $('#qbar'); bar.max = S.items.length; bar.value = S.i;
-  $('#qmeta').textContent = (q.dir === 'JP2VN' ? 'Nhật → Việt' : 'Việt → Nhật') + ' · ' + w.l;
+  const kind = SESSION_KIND[S.kind];
+  $('#qmeta').textContent = (kind ? kind + ' · ' : '') + (q.isNew ? 'Từ mới' : 'Ôn') + ' · ' + (q.dir === 'JP2VN' ? 'Nhật → Việt' : 'Việt → Nhật') + ' · ' + w.l;
+  $('#qkeys').innerHTML = q.dir === 'JP2VN'
+    ? '<kbd>1</kbd>–<kbd>4</kbd> chọn · <kbd>R</kbd> cách đọc · <kbd>S</kbd> nghe · <kbd>Esc</kbd> kết thúc'
+    : '<kbd>1</kbd>–<kbd>4</kbd> chọn · <kbd>Esc</kbd> kết thúc';
   const prompt = $('#qprompt');
   prompt.textContent = q.prompt;
   prompt.className = 'prompt' + (q.dir === 'JP2VN' ? ' jp' : '');
@@ -561,8 +704,9 @@ function renderQuestion() {
   $('#qopts').innerHTML = q.options.map((o, idx) =>
     '<li><button class="opt' + (q.dir === 'VN2JP' ? ' jp' : '') + '" data-idx="' + idx + '"><span class="key">' + (idx + 1) +
     '</span><span>' + esc(o.text) + '</span></button></li>').join('');
+  $('#qafter').classList.add('hidden');
   $('#qfb').classList.add('hidden');
-  $('#btn-next').classList.add('hidden');
+  renderSoundToggle();
   prompt.focus({ preventScroll: true });
 }
 
@@ -583,6 +727,8 @@ function answer(idx) {
   record(q.w, ok);
   S.answered++;
   if (ok) S.score++; else S.wrong.push({ w: q.w, picked: q.options[idx].id });
+  S.phase = 'feedback';
+  saveSession();
   go('feedback');
   renderFeedback();
 }
@@ -602,70 +748,104 @@ function renderFeedback() {
   const verdict = $('#qverdict');
   verdict.textContent = picked.ok ? '✔ Chính xác' : '✘ Chưa đúng';
   verdict.className = 'verdict ' + (picked.ok ? 'ok' : 'ng');
+  const w = app.words.get(q.w);
+  const chosen = app.words.get(picked.id);
   $('#qanswer').innerHTML = entryHTML(q.w);
   $('#qpicked').innerHTML = picked.ok ? '' : '<p class="label">Bạn đã chọn</p>' + entryHTML(picked.id);
-  const trapWord = app.words.get(q.trap);
-  $('#qtrap').innerHTML = trapWord && TRAP_LABEL[q.signal]
-    ? 'Bẫy chính: <span class="jp">' + esc(wordText(trapWord)) + '</span> (' + esc(TRAP_LABEL[q.signal]) + ')' : '';
-  const w = app.words.get(q.w);
+  const relation = picked.ok ? '' : JlptData.relationText(w, chosen);
+  $('#qrel').innerHTML = relation
+    ? '<span class="jp">' + esc(wordText(chosen)) + '</span> và <span class="jp">' + esc(wordText(w)) + '</span> ' + esc(relation) + '.' : '';
   const family = (app.families.get(w.f) || []).filter((id) => id !== q.w).slice(0, 6);
   $('#qfam').innerHTML = family.length
     ? 'Dễ nhầm với: ' + family.map((id) => {
       const v = app.words.get(id);
       return '<span class="jp">' + esc(wordText(v)) + (v.r && v.r !== v.k ? '（' + esc(v.r) + '）' : '') + '</span>';
     }).join('、') : '';
+  $('#qafter').classList.remove('hidden');
   $('#qfb').classList.remove('hidden');
+  if (app.settings.autoSpeak) speak(q.w);
+  $('#qkeys').innerHTML = '<kbd>S</kbd> nghe · <kbd>Enter</kbd> câu tiếp · <kbd>Esc</kbd> kết thúc';
   const next = $('#btn-next');
   next.textContent = S.i + 1 >= S.items.length ? 'Xem kết quả' : 'Câu tiếp theo';
-  next.classList.remove('hidden');
   next.focus({ preventScroll: true });
 }
 
 function nextQuestion() {
   if (app.state !== 'feedback') return;
+  stopSpeaking();
   const S = app.session;
   if (S.i + 1 >= S.items.length) { finish(); return; }
   S.i++;
+  S.phase = 'question';
+  saveSession();
   go('question');
   renderQuestion();
 }
 
 function finish() {
   const S = app.session;
+  clearSession();
+  stopSpeaking();
   go('result');
+  const kind = SESSION_KIND[S.kind];
+  $('#rtitle').textContent = kind ? 'Kết quả · ' + kind : 'Kết quả';
   const pct = S.answered ? Math.round(100 * S.score / S.answered) : 0;
   $('#rscore').textContent = S.score + ' / ' + S.answered + ' (' + pct + '%)';
+  const c = planCounts(eligibleIds());
+  $('#rmastery').textContent = 'Trong ' + scopeText() + ': đã thuộc ' + num(c.mastered) +
+    (c.mastered > S.before ? ' (thêm ' + num(c.mastered - S.before) + ')' : '') + ' · đang học ' + num(c.seen - c.mastered) + ' · chưa học ' + num(c.fresh) + '.';
   $('#rdetail').textContent = (S.answered < S.items.length ? 'Đã trả lời ' + S.answered + '/' + S.items.length + ' câu. ' : '') +
     (S.wrong.length ? 'Các từ trả lời sai:' : 'Không sai câu nào.');
   $('#rwrong').innerHTML = S.wrong.map((x) => {
     const v = app.words.get(x.w);
     const p = app.words.get(x.picked);
-    return '<tr><td class="jp">' + esc(wordText(v)) + '</td><td class="jp">' + esc(v.r && v.r !== v.k ? v.r : '—') + '</td><td>' +
-      esc(meaningOf(v)) + '</td><td><span class="jp">' + esc(wordText(p)) + '</span> · ' + esc(meaningOf(p)) + '</td></tr>';
+    return '<tr>' + wordCells(v) + '<td><span class="jp">' + esc(wordText(p)) + '</span> · ' + esc(meaningOf(p)) + '</td><td>' + speakButton(x.w) + '</td></tr>';
   }).join('');
-  renderPlan();
   renderSaveStatus();
   $('#rtable').classList.toggle('hidden', !S.wrong.length);
+  const left = remainingQuestions(S);
+  const more = $('#btn-continue');
+  more.classList.toggle('hidden', !left);
+  more.textContent = 'Tiếp tục lượt này (còn ' + left + ' câu)';
   const retry = $('#btn-retry');
   retry.classList.toggle('hidden', !S.wrong.length);
+  retry.classList.toggle('btn-primary', !left);
+  retry.classList.toggle('btn-secondary', !!left);
   retry.textContent = 'Ôn lại ' + S.wrong.length + ' câu sai';
-  (S.wrong.length ? retry : $('#btn-home')).focus({ preventScroll: true });
+  (left ? more : S.wrong.length ? retry : $('#btn-home')).focus({ preventScroll: true });
 }
 
 function exitSession() {
+  stopSpeaking();
   if (app.session && app.session.answered) finish();
-  else go('home');
+  else { clearSession(); go('home'); }
+}
+
+function renderWeak() {
+  const ids = weakIds();
+  const shown = ids.slice(0, WEAK_LIST_MAX);
+  $('#wdetail').textContent = num(ids.length) + ' từ trong ' + scopeText() + ' đã từng trả lời sai, xếp theo số lần sai.' +
+    (ids.length > shown.length ? ' Bảng hiện ' + num(shown.length) + ' từ đầu.' : '');
+  $('#wlist').innerHTML = shown.map((id) =>
+    '<tr>' + wordCells(app.words.get(id)) + '<td class="num">' + num(app.progress[id].w) + '</td><td>' + speakButton(id) + '</td></tr>').join('');
+  const start = $('#btn-weak-start');
+  start.textContent = 'Học lại ' + num(Math.min(ids.length, app.settings.size)) + ' từ sai nhiều nhất';
+  start.disabled = !app.settings.dirs.length || !ids.length;
 }
 
 function record(wordId, ok) {
   const p = Object.assign({ b: 1, s: 0, c: 0, w: 0, t: 0 }, app.progress[wordId]);
-  p.s++; p.t = Date.now();
-  if (ok) { p.c++; p.b = Math.min(5, p.b + 1); } else { p.w++; p.b = 1; }
+  const due = !p.s || isDue(p);
+  p.s++;
+  if (ok) p.c++; else p.w++;
+  p.a = Date.now();
+  if (!ok || due) { p.b = ok ? Math.min(5, p.b + 1) : 1; p.t = p.a; }
   app.progress[wordId] = p;
   storageSet(STORE.progress, app.progress);
 }
 
 function canSpeak() { return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function'; }
+function stopSpeaking() { if (canSpeak()) speechSynthesis.cancel(); }
 function speak(wordId) {
   const v = app.words.get(wordId);
   if (!v || !canSpeak()) return;
@@ -725,6 +905,11 @@ function loadAll() {
       app.sources = books.map((b) => b.file);
       app.uploads = uploads || [];
       loadData(JlptData.mergeWorkbooks(books.concat(app.uploads)));
+      if (!app.sets.size) throw new Error('các file không có từ nào để học');
+      app.settings = normalizeSettings(storageGet(STORE.settings));
+      const saved = storageGet(STORE.session);
+      if (resumable(saved)) { app.session = saved; resumeSession(); return; }
+      clearSession();
       go('home');
     })
     .catch((err) => {
@@ -760,6 +945,7 @@ function backupProgress() {
   a.download = 'jlpt-trainer-tien-do-' + new Date().toISOString().slice(0, 10) + '.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 0);
+  $('#restore-note').textContent = 'Đã tải xuống file ' + a.download + ' vào thư mục tải xuống của trình duyệt.';
 }
 
 function restoreProgress(file) {
@@ -771,48 +957,74 @@ function restoreProgress(file) {
     Object.keys(incoming).forEach((key) => {
       const p = incoming[key];
       if (!p || typeof p.t !== 'number' || typeof p.b !== 'number') return;
-      if (!app.progress[key] || app.progress[key].t < p.t) { app.progress[key] = p; added++; }
+      const last = (x) => x.a || x.t;
+      if (!app.progress[key] || last(app.progress[key]) < last(p)) { app.progress[key] = p; added++; }
     });
     storageSet(STORE.progress, app.progress);
-    note.textContent = 'Đã khôi phục ' + num(added) + ' từ.';
+    note.textContent = added
+      ? 'Đã cập nhật ' + num(added) + ' từ từ file sao lưu. Với mỗi từ, lần học mới hơn được giữ lại.'
+      : 'Không có gì thay đổi: tiến độ trên trình duyệt này đã mới bằng hoặc hơn file sao lưu.';
     renderPlan();
   }).catch(() => { note.textContent = 'File tiến độ không hợp lệ.'; });
 }
 
-function readSettingsFromForm() {
+function readSettingsFromForm(target) {
   const s = app.settings;
-  s.levels = $$('input[name=level]:checked').map((el) => el.value);
+  if (target.name === 'set' && target.value !== s.set) {
+    const set = setOf(target.value);
+    s.set = set.file;
+    $('#range-from').value = set.min;
+    $('#range-to').value = set.max;
+  }
+  const whole = (el) => (el.value.trim() === '' ? NaN : Number(el.value));
+  s.from = whole($('#range-from'));
+  s.to = whole($('#range-to'));
   s.dirs = $$('input[name=dir]:checked').map((el) => el.value);
-  const shown = $$('input[name=group]');
-  const hiddenExcluded = s.excludedGroups.filter((g) => !shown.some((el) => el.value === g));
-  s.excludedGroups = hiddenExcluded.concat(shown.filter((el) => !el.checked).map((el) => el.value));
   s.size = +(($('input[name=size]:checked') || { value: 20 }).value);
+  s.autoSpeak = $('input[name=autospeak]').checked;
+  if (target.name === 'group') {
+    const set = setOf(s.set);
+    s.excludedGroups = s.excludedGroups.filter((g) => g.indexOf(set.file + '|') !== 0)
+      .concat($$('input[name=group]').filter((el) => !el.checked).map((el) => groupKey(set, el.value)));
+  }
   saveSettings();
+  if (target.name === 'set') renderGroups();
   renderPlan();
 }
 
-$('#scr-home').addEventListener('change', (e) => {
-  if (!e.target.matches('input')) return;
-  readSettingsFromForm();
-  if (e.target.name === 'level') { renderGroups(); renderPlan(); }
+$('#scr-home').addEventListener('change', (e) => { if (e.target.matches('input')) readSettingsFromForm(e.target); });
+$('#btn-range-all').addEventListener('click', () => {
+  const set = setOf(app.settings.set);
+  $('#range-from').value = set.min;
+  $('#range-to').value = set.max;
+  readSettingsFromForm($('#range-to'));
 });
 $('#btn-start').addEventListener('click', () => {
-  const s = app.settings;
-  const items = chooseWords(eligibleIds(), s.size).words;
+  const items = chooseWords(eligibleIds(), app.settings.size).words;
   if (!items.length) { $('#start-error').textContent = 'Không có từ nào khớp lựa chọn hiện tại.'; return; }
-  startSession(items);
+  startSession(items, 'normal');
 });
-$('#qopts').addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (b) answer(+b.dataset.idx); });
-$('#scr-quiz').addEventListener('click', (e) => {
+$('#btn-weak').addEventListener('click', () => { go('weak'); renderWeak(); });
+$('#btn-weak-start').addEventListener('click', () => startSession(weakIds().slice(0, app.settings.size), 'weak'));
+$('#btn-weak-home').addEventListener('click', () => go('home'));
+$('#qopts').addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (b && e.detail <= 1) answer(+b.dataset.idx); });
+document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-speak]');
   if (!b) return;
   speak(b.dataset.speak);
   if (app.state === 'feedback') $('#btn-next').focus({ preventScroll: true });
 });
+$('#btn-sound').addEventListener('click', () => {
+  app.settings.autoSpeak = !app.settings.autoSpeak;
+  saveSettings();
+  if (!app.settings.autoSpeak) stopSpeaking();
+  renderSoundToggle();
+});
 $('#btn-next').addEventListener('click', nextQuestion);
 $('#btn-exit').addEventListener('click', exitSession);
 $('#btn-home').addEventListener('click', () => go('home'));
-$('#btn-retry').addEventListener('click', () => startSession(shuffle(app.session.wrong.map((x) => x.w))));
+$('#btn-continue').addEventListener('click', continueSession);
+$('#btn-retry').addEventListener('click', () => startSession(shuffle(app.session.wrong.map((x) => x.w)), 'retry'));
 $('#btn-retry-load').addEventListener('click', () => { go('loading'); loadAll(); });
 $('#file-input').addEventListener('change', (e) => { if (e.target.files.length) addUploads(e.target.files); e.target.value = ''; });
 $('#restore-input').addEventListener('change', (e) => { if (e.target.files[0]) restoreProgress(e.target.files[0]); e.target.value = ''; });
@@ -821,13 +1033,17 @@ $('#upload-list').addEventListener('click', (e) => { const b = e.target.closest(
 
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const onNext = e.target instanceof Element && e.target.id === 'btn-next';
+  const control = e.target instanceof Element ? e.target.closest('button, a, input, select, summary') : null;
+  if (control && control.id !== 'btn-next' && (e.key === 'Enter' || e.key === ' ')) return;
+  const nextHasFocus = !!control;
   if (app.state === 'question') {
+    const askedInJapanese = app.session.items[app.session.i].dir === 'JP2VN';
     if (e.key >= '1' && e.key <= '4') { answer(+e.key - 1); e.preventDefault(); }
-    else if (e.key === 'r' || e.key === 'R') { revealReading(); e.preventDefault(); }
+    else if ((e.key === 'r' || e.key === 'R') && askedInJapanese) { revealReading(); e.preventDefault(); }
+    else if ((e.key === 's' || e.key === 'S') && askedInJapanese) { speak(app.session.items[app.session.i].w); e.preventDefault(); }
     else if (e.key === 'Escape') { exitSession(); e.preventDefault(); }
   } else if (app.state === 'feedback') {
-    if ((e.key === 'Enter' || e.key === ' ') && !onNext) { nextQuestion(); e.preventDefault(); }
+    if ((e.key === 'Enter' || e.key === ' ') && !nextHasFocus) { nextQuestion(); e.preventDefault(); }
     else if (e.key === 's' || e.key === 'S') { speak(app.session.items[app.session.i].w); e.preventDefault(); }
     else if (e.key === 'Escape') { exitSession(); e.preventDefault(); }
   }
