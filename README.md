@@ -24,7 +24,7 @@ A word is identified by kanji + reading. When several files list the same word, 
 
 ## Choosing words
 
-Each Excel file is one **Bộ từ** on the home page, named by `name` in `SOURCES` (an added file uses its file name). A set holds the file's own rows, so a word listed in two files counts in both sets; rows in `Chỉ làm nhiễu` in that file are not asked. **Phạm vi** limits the set to the rows whose `id` is between two numbers; choosing a set fills in its whole span, and **Cả bộ** puts it back. **Tùy chọn** holds the round size, the question directions and, when the set has more than one, its groups. Old settings are converted on load: the earlier file-range mode keeps its file and numbers; level mode becomes the file with the most words in the old levels, whole. Settings are kept in `localStorage` (`jlpt.settings.v1`).
+Each Excel file is one **Bộ từ** on the home page, named by `name` in `SOURCES` (an added file uses its file name). A set holds the file's own rows, so a word listed in two files counts in both sets; rows in `Chỉ làm nhiễu` in that file are not asked. **Phạm vi** limits the set to the rows whose `id` is between two numbers; choosing a set fills in its whole span, and **Cả bộ** puts it back. **Số câu mỗi lượt** next to **Học** takes any whole number from 1 (default 20; a round holds fewer when the range has fewer words). **Tùy chọn** holds the question directions and, when the set has more than one, its groups. Old settings are converted on load: the earlier file-range mode keeps its file and numbers; level mode becomes the file with the most words in the old levels, whole. Settings are kept in `localStorage` (`jlpt.settings.v1`).
 
 After each answer the correct word is read aloud (Web Speech API, Japanese voice) unless **Tự đọc** (quiz bar, or **Tùy chọn → Phát âm**) is off; moving on or ending the round stops it.
 
@@ -58,7 +58,7 @@ Keys: `1`–`4` answer, `R` reading and `S` hear (before answering only on Nhậ
 
 ## Checks
 
-`python -X utf8 tests/ui.test.py [evidence-folder]` drives the page in Chromium (Playwright) at a laptop window size (1366×657) against a local server (`python -m http.server 8765`, or set `JLPT_URL`): converting old settings, sets and ranges and their errors, new words in id order, the next button staying on screen after a wrong answer, reading aloud and the Tự đọc switch, continuing a round after a reload, the result, the retry round, Từ hay sai, that an early correct answer doesn't raise the box, continuing after Esc, and that R/S reveal nothing on Việt → Nhật questions.
+`python -X utf8 tests/ui.test.py [evidence-folder]` drives the page in Chromium (Playwright) at a laptop window size (1366×657) against a local server (`python -m http.server 8765`, or set `JLPT_URL`): converting old settings, sets and ranges and their errors, a typed round size that is checked and kept after a reload, new words in id order, the next button staying on screen after a wrong answer, reading aloud and the Tự đọc switch, continuing a round after a reload, the result, the retry round, Từ hay sai, that an early correct answer doesn't raise the box, continuing after Esc, and that R/S reveal nothing on Việt → Nhật questions.
 
 `node tests/data.test.mjs` tests the merge rules, `relationText` and legacy progress conversion, checks that every file in `SOURCES` exists, and fails on code comments (project rule: no comments; facts go in this README).
 
